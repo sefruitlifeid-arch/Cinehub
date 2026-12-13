@@ -2,54 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
-<title>CineAI Hub v11</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CineAI Hub v13i</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{font-family:"DM Sans",sans-serif;background:#111412;color:#e4e4e7;margin:0;overflow-x:hidden;}
-::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#1a1d1a;}::-webkit-scrollbar-thumb{background:#84CC16;border-radius:2px;}
-.inp{background:#1a1d1a;border:1px solid #3f3f46;color:#e4e4e7;border-radius:6px;padding:8px 12px;width:100%;font-family:"DM Sans",sans-serif;font-size:13px;transition:border-color .2s;}
+body{font-family:"DM Sans",sans-serif;background:#0f1012;color:#e4e4e7;margin:0;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#18191c;}::-webkit-scrollbar-thumb{background:#3a3d43;border-radius:2px;}
+.inp{background:#18191c;border:1px solid #3a3d43;color:#e4e4e7;border-radius:6px;padding:8px 12px;width:100%;font-family:"DM Sans",sans-serif;font-size:13px;transition:border-color .2s;}
 .inp:focus{outline:none;border-color:#84CC16;box-shadow:0 0 0 3px #84CC1615;}
-.inp::placeholder{color:#52525b;}
-select.inp option{background:#1a1d1a;}
+.inp::placeholder{color:#8f9198;}
+select.inp option{background:#18191c;}
 textarea.inp{resize:vertical;min-height:70px;}
-.lbl{font-size:10px;font-weight:500;color:#71717a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:block;}
-.chip{background:#1a1d1a;border:1px solid #3f3f46;color:#71717a;border-radius:20px;padding:4px 11px;cursor:pointer;font-size:11px;transition:all .15s;user-select:none;white-space:nowrap;display:inline-block;}
-.chip:hover{border-color:#71717a;color:#e4e4e7;}
+.lbl{font-size:11px;font-weight:600;color:#b4b6bc;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:block;}
+.chip{background:#18191c;border:1px solid #3a3d43;color:#b4b6bc;border-radius:20px;padding:4px 11px;cursor:pointer;font-size:12px;transition:all .15s;user-select:none;white-space:nowrap;display:inline-block;}
+.chip:hover{border-color:#b4b6bc;color:#e4e4e7;}
 .chip.on{background:#84CC1622;border-color:#84CC16;color:#a3e635;font-weight:500;}
+.lbl span{text-transform:none;letter-spacing:0;font-weight:400;}
 .cg{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
-.btnP{background:linear-gradient(135deg,#84CC16,#65a30d);color:#0a0f0a;font-weight:600;border:none;border-radius:6px;padding:9px 18px;cursor:pointer;font-size:13px;font-family:"DM Sans",sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
-.btnP:hover{transform:translateY(-1px);box-shadow:0 4px 20px #84CC1640;}
-.btnP:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
-.btnG{background:transparent;color:#71717a;border:1px solid #3f3f46;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:12px;font-family:"DM Sans",sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
-.btnG:hover{border-color:#71717a;color:#e4e4e7;background:#ffffff08;}
-.btnD{background:transparent;color:#f87171;border:1px solid #7f1d1d44;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:11px;font-family:"DM Sans",sans-serif;transition:all .2s;white-space:nowrap;}
+.btnP{background:#84CC16;color:#0b0d08;font-weight:600;border:none;border-radius:6px;padding:9px 18px;cursor:pointer;font-size:13px;font-family:"DM Sans",sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.btnP:hover{background:#98d92f;}
+.btnG:disabled{opacity:.45;cursor:not-allowed;}
+.btnP:disabled{opacity:.4;cursor:not-allowed;}
+.btnG{background:transparent;color:#b4b6bc;border:1px solid #3a3d43;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:12px;font-family:"DM Sans",sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.btnG:hover{border-color:#b4b6bc;color:#e4e4e7;background:#ffffff08;}
+.btnD{background:transparent;color:#f87171;border:1px solid #7f1d1d44;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;font-family:"DM Sans",sans-serif;transition:all .2s;white-space:nowrap;}
 .btnD:hover{background:#7f1d1d22;border-color:#f87171;}
-.card{background:#1a1d1a;border:1px solid #2a2e2a;border-radius:10px;padding:16px;}
-.pbox{background:#141714;border:1px solid #2a2e2a;border-radius:7px;padding:12px 60px 12px 12px;font-family:"JetBrains Mono",monospace;font-size:11px;color:#a1a1aa;line-height:1.8;position:relative;white-space:pre-wrap;word-break:break-word;min-height:60px;}
-.cpBtn{position:absolute;top:8px;right:8px;background:#2a2e2a;color:#71717a;border:none;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:10px;font-family:"DM Sans",sans-serif;transition:all .2s;}
-.cpBtn:hover{background:#84CC16;color:#0a0f0a;}
+.card{background:#18191c;border:1px solid #27292d;border-radius:10px;padding:16px;}
+.pbox{background:#131416;border:1px solid #27292d;border-radius:7px;padding:12px 60px 12px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;color:#a1a1aa;line-height:1.8;position:relative;white-space:pre-wrap;word-break:break-word;min-height:60px;}
+.cpBtn{position:absolute;top:8px;right:8px;background:#27292d;color:#b4b6bc;border:none;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px;font-family:"DM Sans",sans-serif;transition:all .2s;}
+.cpBtn:hover{background:#84CC16;color:#0b0d08;}
 .cpBtn.ok{background:#16a34a;color:#fff;}
-.bA{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;background:#84CC1622;color:#a3e635;border:1px solid #84CC1633;}
-.bB{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;background:#3b82f622;color:#60a5fa;border:1px solid #3b82f633;}
-.bP{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;background:#7c3aed22;color:#a78bfa;border:1px solid #7c3aed33;}
-.bG{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;background:#16a34a22;color:#4ade80;border:1px solid #16a34a33;}
-.tbtn{padding:6px 14px;font-size:11px;font-weight:500;border-radius:5px;cursor:pointer;transition:all .2s;color:#71717a;background:transparent;border:1px solid transparent;font-family:"DM Sans",sans-serif;white-space:nowrap;}
-.tbtn.on{background:#84CC16;color:#0a0f0a;border-color:#84CC16;}
-.tbtn:hover:not(.on){color:#e4e4e7;border-color:#3f3f46;}
+.bA{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:500;background:#84CC1622;color:#a3e635;border:1px solid #84CC1633;}
+.bB{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:500;background:#ffffff0d;color:#b4b6bc;border:1px solid #34363b;}
+.bP{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:500;background:#ffffff0d;color:#b4b6bc;border:1px solid #34363b;}
+.bG{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:500;background:#16a34a22;color:#4ade80;border:1px solid #16a34a33;}
+.tbtn{padding:6px 14px;font-size:12px;font-weight:500;border-radius:5px;cursor:pointer;transition:all .2s;color:#b4b6bc;background:transparent;border:1px solid transparent;font-family:"DM Sans",sans-serif;white-space:nowrap;}
+.tbtn.on{background:#84CC16;color:#0b0d08;border-color:#84CC16;}
+.tbtn:hover:not(.on){color:#e4e4e7;border-color:#8f9198;}
 .tcnt{display:none;}.tcnt.on{display:block;}
 .panel{display:none;}.panel.on{display:block;}
-.divL{border:none;border-top:1px solid #2a2e2a;margin:14px 0;}
-.film{background:repeating-linear-gradient(90deg,#141714 0,#141714 10px,#2a2e2a 10px,#2a2e2a 12px);height:3px;}
-.ptCard{background:#1a1d1a;border:2px solid #2a2e2a;border-radius:9px;padding:12px 10px;cursor:pointer;transition:all .2s;text-align:center;}
+.divL{border:none;border-top:1px solid #27292d;margin:14px 0;}
+.film{background:repeating-linear-gradient(90deg,#131416 0,#131416 10px,#27292d 10px,#27292d 12px);height:3px;}
+.ptCard{background:#18191c;border:1px solid #27292d;border-radius:9px;padding:12px 10px;cursor:pointer;transition:all .2s;text-align:center;color:#b4b6bc;}
+.ptCard.on{color:#a3e635;}
 .ptCard:hover{border-color:#84CC1655;background:#84CC1608;}
 .ptCard.on{border-color:#84CC16;background:#84CC1612;}
-.aiTab{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid #3f3f46;background:transparent;color:#71717a;font-family:"DM Sans",sans-serif;}
+.aiTab{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid #3a3d43;background:transparent;color:#b4b6bc;font-family:"DM Sans",sans-serif;}
 .aiTab.on{background:#84CC1622;border-color:#84CC16;color:#a3e635;}
-.scCard{background:#1a1d1a;border:1px solid #2a2e2a;border-radius:10px;overflow:hidden;margin-bottom:10px;}
-.sBox{background:#141714;border:1px solid #84CC1633;border-radius:8px;padding:14px;font-family:"JetBrains Mono",monospace;font-size:11px;color:#a1a1aa;line-height:1.7;min-height:80px;white-space:pre-wrap;word-break:break-word;}
+.scCard{background:#18191c;border:1px solid #27292d;border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.sBox{background:#131416;border:1px solid #84CC1633;border-radius:8px;padding:14px;font-family:"JetBrains Mono",monospace;font-size:12px;color:#a1a1aa;line-height:1.7;min-height:80px;white-space:pre-wrap;word-break:break-word;}
 .optHdr{display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
 .optBody{display:none;margin-top:12px;}.optBody.op{display:block;}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
@@ -57,50 +60,87 @@ textarea.inp{resize:vertical;min-height:70px;}
 .g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;}
 @media(max-width:700px){.g4,.g3{grid-template-columns:1fr 1fr;}.g2{grid-template-columns:1fr;}}
 @media(max-width:420px){.g4,.g3,.g2{grid-template-columns:1fr;}}
+/* v13i a11y: visible keyboard focus everywhere, bigger targets on touch screens */
+:focus-visible{outline:2px solid #a3e635;outline-offset:2px;}
+.inp:focus-visible{outline:none;}
+.ptCard:focus-visible,.chip:focus-visible,.optHdr:focus-visible{outline:2px solid #a3e635;outline-offset:2px;}
+::selection{background:#84CC1655;color:#fff;}
+@media (pointer:coarse){
+  .btnG,.btnD,.btnP,.aiTab,.modeBtn,.outBtn,.assetTypeBtn,label.btnG{min-height:44px;}
+  .chip{min-height:40px;display:inline-flex;align-items:center;}
+  .inp{min-height:44px;font-size:16px;}
+  textarea.inp{min-height:88px;}
+  input[type=checkbox]{width:20px;height:20px;}
+  .panel button,.shotChips button.chip,#nav .navBtn{min-height:44px;}
+}
+.cardT{margin:0;font-size:14px;font-weight:600;color:#ececef;letter-spacing:0;line-height:1.3;}
+.stepN{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid currentColor;font-size:11px;font-weight:600;line-height:1;flex-shrink:0;}
+.navBtn.on .stepN{background:#0b0d08;color:#a3e635;border-color:#0b0d08;}
+.navGrp{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8f9198;padding:0 4px 0 12px;margin-left:4px;border-left:1px solid #34363b;align-self:stretch;display:inline-flex;align-items:center;flex-shrink:0;}
+details.adv{margin-top:12px;border-top:1px solid #27292d;padding-top:6px;}
+details.adv>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:500;color:#b4b6bc;padding:6px 0;min-height:36px;}
+details.adv>summary::-webkit-details-marker{display:none;}
+details.adv>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px;}
+details.adv[open]>summary::before{transform:rotate(45deg);}
+details.adv>summary:hover{color:#ececef;}
+.advCount{font-size:12px;color:#8f9198;font-weight:400;}
+#genreAddons>div{margin-bottom:12px!important;}
+.shotChips{display:flex;flex-wrap:wrap;gap:6px;}
+.shotChips .chip{font-family:inherit;min-height:32px;}
+#hdrActions{display:flex;align-items:center;gap:10px;}
+#hdrMore{display:none;padding:0;width:40px;height:40px;justify-content:center;}
+#nav .navBtn{min-height:40px;}
+@media(max-width:640px){
+  #hdrMore{display:inline-flex;}
+  #hdrActions{display:none;position:absolute;right:12px;top:50px;flex-direction:column;align-items:stretch;gap:6px;padding:8px;background:#18191c;border:1px solid #34363b;border-radius:10px;box-shadow:0 12px 32px #0009;z-index:60;min-width:180px;}
+  #hdrActions.open{display:flex;}
+  #hdrActions .btnG,#hdrActions .btnD{justify-content:flex-start;min-height:44px;font-size:14px!important;}
+  #nav{margin:0 -16px 4px;padding:10px 16px;scroll-padding:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);}
+  #nav.atEnd{-webkit-mask-image:none;mask-image:none;}
+}
 #nav{display:flex;align-items:center;gap:6px;padding:10px 0;margin-bottom:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 #nav::-webkit-scrollbar{height:0;}
-.navBtn{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #3a3e3a;background:transparent;color:#71717a;font-family:"DM Sans",sans-serif;white-space:nowrap;transition:all .2s;}
-.navBtn:hover:not(.on){border-color:#71717a;color:#e4e4e7;}
-.navBtn[data-nav="story"].on{background:#84CC16;color:#0a0f0a;border-color:#84CC16;}
-.navBtn[data-nav="scenes"].on{background:#4361EE;color:#fff;border-color:#4361EE;}
-.navBtn[data-nav="output"].on{background:#2DD4BF;color:#0a0f0a;border-color:#2DD4BF;}
-.navBtn[data-nav="storyboard"].on{background:#8B5CF6;color:#fff;border-color:#8B5CF6;}
-.navBtn[data-nav="aidirector"].on{background:#F97316;color:#fff;border-color:#F97316;}
-.navBtn[data-nav="assets"].on{background:#EC4899;color:#fff;border-color:#EC4899;}
-.assetTypeBtn{flex:1;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid #3f3f46;background:transparent;color:#71717a;transition:all .15s;text-align:center;}
-.assetTypeBtn.on{border-color:#EC4899;background:#EC489922;color:#f472b6;}
-.assetCard{background:#141714;border:1px solid #2a2e2a;border-radius:8px;padding:10px 12px;margin-bottom:8px;}
-.assetTypeBadge{font-size:9px;font-weight:600;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0;}
-.assetTypeBadge.character{background:#EC489922;color:#f472b6;}
-.assetTypeBadge.product{background:#F59E0B22;color:#fbbf24;}
-.assetTypeBadge.location{background:#14B8A622;color:#2dd4bf;}
-.modeToggle{display:flex;background:#1a1d1a;border:1px solid #3f3f46;border-radius:8px;padding:3px;gap:3px;}
-.modeBtn{padding:5px 14px;border-radius:5px;font-size:11px;font-weight:500;cursor:pointer;border:none;background:transparent;color:#71717a;font-family:"DM Sans",sans-serif;transition:all .2s;white-space:nowrap;}
-.modeBtn.on{background:#84CC16;color:#0a0f0a;}
-.outToggle{display:flex;background:#1a1d1a;border:1px solid #3f3f46;border-radius:7px;padding:3px;gap:3px;}
-.outBtn{padding:5px 14px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#71717a;font-family:"DM Sans",sans-serif;transition:all .2s;}
-.outBtn.on{background:#2a2e2a;color:#e4e4e7;}
-.viralBox{background:#141714;border:1px solid #7c3aed33;border-radius:8px;padding:12px;font-size:11px;color:#a1a1aa;line-height:1.6;}
-.viralTag{background:#7c3aed22;color:#a78bfa;border:1px solid #7c3aed33;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:500;display:inline-block;margin:2px;}
-.spinner{display:inline-block;width:12px;height:12px;border:2px solid #3a3e3a;border-top-color:#84CC16;border-radius:50%;animation:spin .8s linear infinite;}
+.navBtn{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #34363b;background:transparent;color:#b4b6bc;font-family:"DM Sans",sans-serif;white-space:nowrap;transition:all .2s;}
+.navBtn:hover:not(.on){border-color:#b4b6bc;color:#e4e4e7;}
+.navBtn.on{background:#84CC16;color:#0b0d08;border-color:#84CC16;}
+.navBtn .ico{flex-shrink:0;}
+.assetTypeBtn{flex:1;padding:7px 10px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #3a3d43;background:transparent;color:#b4b6bc;transition:all .15s;text-align:center;}
+.assetTypeBtn.on{border-color:#84CC16;background:#84CC161a;color:#a3e635;}
+.assetCard{background:#131416;border:1px solid #27292d;border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+.assetTypeBadge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0;}
+.assetTypeBadge.character{background:#ffffff12;color:#b4b6bc;}
+.assetTypeBadge.product{background:#ffffff12;color:#b4b6bc;}
+.assetTypeBadge.location{background:#ffffff12;color:#b4b6bc;}
+.modeToggle{display:flex;background:#18191c;border:1px solid #3a3d43;border-radius:8px;padding:3px;gap:3px;}
+.modeBtn{padding:5px 14px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;border:none;background:transparent;color:#b4b6bc;font-family:"DM Sans",sans-serif;transition:all .2s;white-space:nowrap;}
+.modeBtn.on{background:#84CC16;color:#0b0d08;}
+.outToggle{display:flex;background:#18191c;border:1px solid #3a3d43;border-radius:7px;padding:3px;gap:3px;}
+.outBtn{padding:5px 14px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#b4b6bc;font-family:"DM Sans",sans-serif;transition:all .2s;}
+.outBtn.on{background:#27292d;color:#e4e4e7;}
+.viralBox{background:#131416;border:1px solid #34363b;border-radius:8px;padding:12px;font-size:12px;color:#a1a1aa;line-height:1.6;}
+.viralTag{background:#ffffff0d;color:#b4b6bc;border:1px solid #34363b;border-radius:4px;padding:2px 7px;font-size:12px;font-weight:500;display:inline-block;margin:2px;}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid #34363b;border-top-color:#84CC16;border-radius:50%;animation:spin .8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 </style>
 </head>
 <body>
 
-<div style="position:sticky;top:0;z-index:50;background:#111412;border-bottom:1px solid #2a2e2a;padding:0 16px;">
+<div id="hdr" style="position:sticky;top:0;z-index:50;background:#0f1012;border-bottom:1px solid #27292d;padding:0 16px;">
   <div style="max-width:860px;margin:0 auto;height:50px;display:flex;align-items:center;gap:10px;">
     <div class="film" style="width:16px;flex-shrink:0;"></div>
-    <span style="font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.1em;color:#84CC16;">CINEAI<span style="color:#52525b;">HUB</span></span>
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.1em;color:#84CC16;">CINEAI<span style="color:#8f9198;">HUB</span></span>
     <div class="film" style="width:16px;flex-shrink:0;"></div>
-    <span class="bA" style="font-size:9px;">v11</span>
+    <span class="bA" style="font-size:11px;">v13i</span>
     <div style="flex:1;"></div>
-    <div id="savedDot" style="font-size:10px;color:#3a3e3a;display:flex;align-items:center;gap:4px;transition:color .3s;">
+    <div id="savedDot" style="font-size:12px;color:#8f9198;display:flex;align-items:center;gap:4px;transition:color .3s;">
       <svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>Saved
     </div>
-    <button class="btnG" style="font-size:11px;" onclick="doExport()" title="Export brand profile (Story Builder fields) as JSON">&#8595; Export Brand</button>
-    <label class="btnG" style="font-size:11px;cursor:pointer;" title="Load a previously exported brand profile">&#8593; Load Brand<input type="file" accept=".json" style="display:none;" onchange="doImport(this)"></label>
-    <button class="btnD" style="font-size:11px;" onclick="doReset()">Reset</button>
+    <button type="button" id="hdrMore" class="btnG" aria-label="More actions" aria-haspopup="true" aria-expanded="false" aria-controls="hdrActions"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    <div id="hdrActions">
+    <button class="btnG" style="font-size:12px;" onclick="doExport()" title="Export brand profile (Story Builder fields) as JSON">&#8595; Export Brand</button>
+    <label class="btnG" style="font-size:12px;cursor:pointer;" title="Load a previously exported brand profile">&#8593; Load Brand<input type="file" accept=".json" style="display:none;" onchange="doImport(this)"></label>
+    <button class="btnD" style="font-size:12px;" onclick="doReset()">Reset</button>
+    </div>
   </div>
 </div>
 
@@ -109,40 +149,40 @@ textarea.inp{resize:vertical;min-height:70px;}
   <!-- Reset confirmation bar — inline, no browser confirm() -->
   <div id="resetBar" style="display:none;background:#7f1d1d22;border:1px solid #f8717133;border-radius:8px;padding:10px 14px;margin-bottom:10px;align-items:center;gap:10px;flex-wrap:wrap;">
     <span style="font-size:12px;color:#fca5a5;flex:1;">⚠️ Reset all data? This cannot be undone.</span>
-    <button class="btnD" style="font-size:11px;" onclick="doResetConfirm()">Yes, reset everything</button>
-    <button class="btnG" style="font-size:11px;" onclick="document.getElementById('resetBar').style.display='none'">Cancel</button>
+    <button class="btnD" style="font-size:12px;" onclick="doResetConfirm()">Yes, reset everything</button>
+    <button class="btnG" style="font-size:12px;" onclick="document.getElementById('resetBar').style.display='none'">Cancel</button>
   </div>
   <!-- Import success notice -->
   <div id="importSuccessBar" style="display:none;background:#16a34a22;border:1px solid #16a34a44;border-radius:8px;padding:10px 14px;margin-bottom:10px;align-items:center;gap:8px;">
     <span style="font-size:12px;color:#4ade80;">✓ Brand profile loaded — scenes and storyboard untouched. Ready for new content.</span>
   </div>
 
-  <div id="nav">
-    <button class="navBtn on" data-nav="story">✏️ Story Builder</button>
-    <button class="navBtn" data-nav="scenes">🎬 Scene Editor</button>
-    <button class="navBtn" data-nav="output">⚡ Output</button>
-    <div style="width:2px;background:#52525b;height:24px;flex-shrink:0;align-self:center;border-radius:2px;"></div>
-    <button class="navBtn" data-nav="storyboard">📋 Storyboard</button>
-    <button class="navBtn" data-nav="aidirector">🎙️ AI Director Pro</button>
-    <button class="navBtn" data-nav="assets">🎭 Assets</button>
+  <div id="nav" aria-label="Sections">
+    <button class="navBtn on" data-nav="story"><span class="stepN" aria-hidden="true">1</span>Story Builder</button>
+    <button class="navBtn" data-nav="scenes"><span class="stepN" aria-hidden="true">2</span>Scene Editor</button>
+    <button class="navBtn" data-nav="output"><span class="stepN" aria-hidden="true">3</span>Output</button>
+    <span class="navGrp" aria-hidden="true">Tools</span>
+    <button class="navBtn" data-nav="assets"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Assets</button>
+    <button class="navBtn" data-nav="storyboard"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Storyboard</button>
+    <button class="navBtn" data-nav="aidirector"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>AI Director Pro</button>
   </div>
 
   <!-- ══ STORY BUILDER ══ -->
   <div id="sec-story" class="panel on">
     <div style="margin-bottom:16px;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#84CC16;">STORY BUILDER</div>
-      <div style="font-size:12px;color:#52525b;">Define your project · build characters · generate script → paste to AI → import scenes</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#ececef;">STORY BUILDER</div>
+      <div style="font-size:12px;color:#8f9198;">Define your project · build characters · generate script → paste to AI → import scenes</div>
     </div>
 
     <!-- Mode + Project Type -->
     <div class="card" style="margin-bottom:12px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <span class="bA">PROJECT TYPE</span>
+        <h3 class="cardT">Project type</h3>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:11px;color:#52525b;">Mode:</span>
+          <span style="font-size:12px;color:#8f9198;">Mode:</span>
           <div class="modeToggle">
-            <button class="modeBtn on" id="modeReal" onclick="setMode('realistic',this)">&#127916; Realistic</button>
-            <button class="modeBtn" id="modeAnim" onclick="setMode('animated',this)">&#127912; Animated</button>
+            <button class="modeBtn on" id="modeReal" onclick="setMode('realistic',this)">Realistic</button>
+            <button class="modeBtn" id="modeAnim" onclick="setMode('animated',this)">Animated</button>
           </div>
         </div>
       </div>
@@ -151,7 +191,7 @@ textarea.inp{resize:vertical;min-height:70px;}
 
     <!-- Core Settings -->
     <div class="card" style="margin-bottom:12px;">
-      <div style="margin-bottom:10px;"><span class="bB">CORE SETTINGS</span></div>
+      <div style="margin-bottom:10px;"><h3 class="cardT">Core settings</h3></div>
       <div class="g3" style="margin-bottom:12px;">
         <div>
           <label class="lbl">Platform</label>
@@ -178,7 +218,7 @@ textarea.inp{resize:vertical;min-height:70px;}
             <option>Action</option><option>Music Video</option><option>Brand Commercial</option>
             <option>Experimental / Art Film</option>
           </select>
-          <div id="genreDesc" style="font-size:10px;color:#52525b;margin-top:4px;min-height:14px;"></div>
+          <div id="genreDesc" style="font-size:12px;color:#8f9198;margin-top:4px;min-height:14px;"></div>
         </div>
         <div>
           <label class="lbl">General Mood</label>
@@ -193,16 +233,18 @@ textarea.inp{resize:vertical;min-height:70px;}
             <option>Festive and Celebratory</option><option>Sensual and Sultry</option>
             <option>Rebellious and Defiant</option>
           </select>
-          <div id="moodDesc" style="font-size:10px;color:#52525b;margin-top:4px;min-height:14px;"></div>
+          <div id="moodDesc" style="font-size:12px;color:#8f9198;margin-top:4px;min-height:14px;"></div>
         </div>
       </div>
-      <div class="g2">
-        <div id="visualStyleWrap">
-          <label class="lbl">Visual Style <span style="color:#ef4444;font-size:9px;">injected first into ALL prompts</span></label>
+      <div id="visualStyleWrap">
+          <label class="lbl">Visual Style <span style="color:#8f9198;font-size:11px;">injected first into ALL prompts</span></label>
           <select class="inp" id="visualStyle" onchange="save()">
             <option value="">Select style...</option>
           </select>
         </div>
+      <details class="adv" id="advCore">
+        <summary>Advanced settings <span class="advCount" id="advCount"></span></summary>
+      <div class="g2" style="margin-top:8px;">
         <div>
           <label class="lbl">Emotional Core</label>
           <select class="inp" id="emotionalCore" onchange="updateEmotionalCoreDesc();save()">
@@ -216,12 +258,12 @@ textarea.inp{resize:vertical;min-height:70px;}
             <option>Freedom / Escape</option><option>Triumph / Pride</option>
             <option>Desire / Seduction</option>
           </select>
-          <div id="emotionalCoreDesc" style="font-size:10px;color:#52525b;margin-top:4px;min-height:14px;"></div>
+          <div id="emotionalCoreDesc" style="font-size:12px;color:#8f9198;margin-top:4px;min-height:14px;"></div>
         </div>
       </div>
       <div class="g2" style="margin-top:10px;">
         <div>
-          <label class="lbl">Content Intent <span style="color:#f472b6;font-size:9px;">shapes visual grammar for your goal</span></label>
+          <label class="lbl">Content Intent <span style="color:#8f9198;font-size:11px;">shapes visual grammar for your goal</span></label>
           <select class="inp" id="intent" onchange="updateIntentDesc();save()">
             <option value="">Select intent...</option>
             <option value="branding">Branding / Brand Film</option>
@@ -231,25 +273,81 @@ textarea.inp{resize:vertical;min-height:70px;}
             <option value="promo">Hype / Promo</option>
             <option value="testimonial">Testimonial / Talking Head</option>
           </select>
-          <div id="intentDesc" style="font-size:10px;color:#52525b;margin-top:4px;min-height:14px;"></div>
+          <div id="intentDesc" style="font-size:12px;color:#8f9198;margin-top:4px;min-height:14px;"></div>
         </div>
         <div>
-          <label class="lbl">Texture Finish <span style="color:#f472b6;font-size:9px;">how raw or polished the capture feels</span></label>
+          <label class="lbl">Texture Finish <span style="color:#8f9198;font-size:11px;">how raw or polished the capture feels</span></label>
           <select class="inp" id="texFinish" onchange="save()">
             <option value="">Auto — follows Content Intent</option>
             <option value="raw">Raw — celluloid imperfection, exposure sacrifice, optical defects</option>
             <option value="balanced">Balanced — restrained texture, subtle artifacts</option>
             <option value="clean">Clean — commercial polish, zero artifacts</option>
           </select>
-          <div style="font-size:10px;color:#52525b;margin-top:4px;min-height:14px;">Drives EXPOSURE and OPTICS layers in every prompt</div>
+          <div style="font-size:12px;color:#8f9198;margin-top:4px;min-height:14px;">Drives EXPOSURE and OPTICS layers in every prompt</div>
         </div>
         <div>
-          <label class="lbl">Prompt Format <span style="color:#f472b6;font-size:9px;">image prompt shape</span></label>
+          <label class="lbl">Prompt Format <span style="color:#8f9198;font-size:11px;">image prompt shape</span></label>
           <select class="inp" id="promptFormat" onchange="save()">
             <option value="">Detailed — labeled blocks (default)</option>
             <option value="concise">Concise Cinematic — prose, ≤2500 chars (Higgsfield-ready)</option>
           </select>
-          <div style="font-size:10px;color:#52525b;margin-top:4px;min-height:14px;">Concise = natural-language prose capped at 2500 chars for Cinema Studio. Camera + lens are chosen per-scene in the Scene Editor (Higgsfield gear).</div>
+          <div style="font-size:12px;color:#8f9198;margin-top:4px;min-height:14px;">Concise = natural-language prose capped at 2500 chars for Cinema Studio. Camera + lens are chosen per-scene in the Scene Editor (Higgsfield gear).</div>
+        </div>
+      </div>
+      </details>
+    </div>
+
+    <!-- Genre add-ons: shown right under Core Settings because Genre is their trigger -->
+    <div id="genreAddons">
+      <div id="dramaPanel" style="display:none;border:1px solid #3a3d43;border-radius:8px;padding:10px;margin-bottom:10px;background:#141414;">
+        <div style="font-size:12px;font-weight:600;color:#ececef;margin-bottom:8px;">&#127916; DRAMA REEL &mdash; Brand Integration</div>
+        <select class="inp" id="dramaBrandMode" onchange="save()">
+          <option value="ambient">Ambient &mdash; brand lives in the world, never named, never the point (default)</option>
+          <option value="none">None &mdash; pure drama, no product or commercial message at all</option>
+          <option value="payoff">Late payoff &mdash; pure drama, brand lands only in the final beat</option>
+        </select>
+        <div style="font-size:12px;color:#8f9198;margin-top:4px;">All three modes forbid pack-shots, logo framing and slogans in dialogue. On <b>None</b>, the brand name and core message are stripped from the script prompt entirely.</div>
+      </div>
+      <div id="mvPanel" style="display:none;border:1px solid #3a3d43;border-radius:8px;padding:10px;margin-bottom:10px;background:#141414;">
+        <div style="font-size:12px;font-weight:600;color:#ececef;margin-bottom:8px;">MUSIC VIDEO MODE &mdash; Song Structure &amp; Energy</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div>
+            <label class="lbl">MV Genre Treatment</label>
+            <select class="inp" id="mvGenre"></select>
+            <div id="mvGenreDesc" style="font-size:12px;color:#8f9198;margin-top:4px;min-height:14px;"></div>
+          </div>
+          <div>
+            <label class="lbl">Structure Template</label>
+            <select class="inp" id="mvTemplate"></select>
+            <div style="font-size:12px;color:#8f9198;margin-top:4px;">Template pre-fills the table below &mdash; edit freely for your own song.</div>
+          </div>
+        </div>
+        <div id="mvSections"></div>
+        <button class="btnG" id="mvAddSection" type="button" style="margin-top:6px;">+ Add Section</button>
+        <div style="font-size:12px;color:#8f9198;margin-top:6px;">Energy 1 = still/ambient &middot; 5 = maximum/drop. One dominant camera motion per shot &mdash; dynamism comes from many short shots, not stacked moves.</div>
+        <div style="border-top:1px solid #27292d;margin-top:10px;padding-top:10px;">
+          <label class="lbl">&#127911; Music Reference (optional &mdash; lagunya seperti lagu siapa, vibe-nya gimana, genre twist)</label>
+          <textarea class="inp" id="mvMusicNotes" rows="2" placeholder="e.g. vibe-nya kayak lagu X dari artis Y, slow romantic koplo, female vocal, nuansa 90an... (nama artis boleh — AI tool akan menerjemahkannya)"></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
+            <button class="btnG" id="mvSunoBtn" type="button">Generate Suno Prompt</button>
+            <button class="btnG" id="mvSunoCp" type="button" style="display:none;" onclick="cpEl('mvSunoBox',this)">Copy</button>
+          </div>
+          <div class="sBox" id="mvSunoBox" style="display:none;margin-top:8px;white-space:pre-wrap;"></div>
+          <div style="border-top:1px solid #27292d;margin-top:10px;padding-top:10px;">
+            <div style="font-size:12px;font-weight:600;color:#ececef;margin-bottom:6px;">AUDIO SYNC &mdash; after the song is generated</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btnG" id="mvAudioBtn" type="button">Audio Analysis Prompt</button>
+              <button class="btnG" id="mvAudioCp" type="button" style="display:none;" onclick="cpEl('mvAudioBox',this)">Copy</button>
+              <label class="lbl" style="margin:0;white-space:nowrap;">Song End</label>
+              <input class="inp" id="mvSongEnd" placeholder="3:42" style="width:70px;">
+            </div>
+            <div class="sBox" id="mvAudioBox" style="display:none;margin-top:8px;white-space:pre-wrap;"></div>
+            <textarea class="inp" id="mvTsPaste" rows="2" placeholder="Paste the AI tool's timestamp result here, then Import..." style="margin-top:8px;"></textarea>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+              <button class="btnG" id="mvTsImport" type="button">&#8595; Import Timestamps</button>
+              <span id="mvTsMsg" style="font-size:12px;color:#b4b6bc;"></span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -259,22 +357,22 @@ textarea.inp{resize:vertical;min-height:70px;}
       <div class="optHdr" onclick="togOpt('styleref')">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:13px;font-weight:600;color:#e4e4e7;">Visual Style Reference</span>
-          <span class="bA" style="font-size:9px;">OPTIONAL</span>
-          <span style="font-size:10px;color:#52525b;">Mood board, visual guide, color palette, brand imagery</span>
+          <span class="bA" style="font-size:11px;">OPTIONAL</span>
+          <span style="font-size:12px;color:#8f9198;">Mood board, visual guide, color palette, brand imagery</span>
         </div>
-        <svg id="stylerefChev" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#52525b;transition:transform .2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg id="stylerefChev" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#8f9198;transition:transform .2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
       <div class="optBody" id="stylerefBody">
-        <div style="background:#141714;border:1px solid #84CC1633;border-radius:6px;padding:10px;font-size:11px;color:#a1a1aa;margin-bottom:10px;line-height:1.5;">
+        <div style="background:#131416;border:1px solid #84CC1633;border-radius:6px;padding:10px;font-size:12px;color:#a1a1aa;margin-bottom:10px;line-height:1.5;">
           &#9888; <strong style="color:#a3e635;">For visual assets:</strong> mood boards, color palette images, brand visual guides, reference photos. Upload image to ChatGPT/Claude/Gemini with the prompt below → paste AI response here. Injected into all image + video prompts as visual anchor. <strong style="color:#a3e635;">Note: Shot type per scene still overrides composition — this only affects color, texture, atmosphere.</strong><br><br>
-          <span style="color:#52525b;">Have a brand guidelines PDF with text (audience, tone, messaging)? Use Project DNA below instead.</span>
+          <span style="color:#8f9198;">Have a brand guidelines PDF with text (audience, tone, messaging)? Use Project DNA below instead.</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btnG" style="font-size:11px;" onclick="genStylePrompt()">&#128247; Generate Style Extraction Prompt</button>
+          <button class="btnG" style="font-size:12px;" onclick="genStylePrompt()">Generate Style Extraction Prompt</button>
           <button class="cpBtn" id="styleExtCpBtn" style="position:static;display:none;" onclick="cpEl('styleExtPrompt',this)">Copy Prompt</button>
         </div>
-        <textarea id="styleExtPrompt" class="inp" rows="3" style="display:none;font-family:JetBrains Mono;font-size:10px;margin-bottom:10px;" readonly></textarea>
-        <label class="lbl">Custom Visual Style <span style="color:#52525b;font-size:9px;">(paste AI response here — injected into ALL prompts. Does NOT override shot type/composition.)</span></label>
+        <textarea id="styleExtPrompt" class="inp" rows="3" style="display:none;font-family:JetBrains Mono;font-size:12px;margin-bottom:10px;" readonly></textarea>
+        <label class="lbl">Custom Visual Style <span style="color:#8f9198;font-size:11px;">(paste AI response here — injected into ALL prompts. Does NOT override shot type/composition.)</span></label>
         <textarea class="inp" id="customVisualStyle" rows="3" placeholder="e.g. Warm golden-hour palette dominated by amber and terracotta. Soft grain texture reminiscent of 35mm film. Shallow depth of field with creamy bokeh. Intimate handheld framing with natural imperfections. Muted shadows with lifted blacks..." oninput="save()"></textarea>
       </div>
     </div>
@@ -284,17 +382,17 @@ textarea.inp{resize:vertical;min-height:70px;}
       <div class="optHdr" onclick="togOpt('dna')">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:13px;font-weight:600;color:#e4e4e7;">Project DNA</span>
-          <span class="bA" style="font-size:9px;">OPTIONAL</span>
-          <span style="font-size:10px;color:#52525b;">Audience, tone, messaging, core conflict — text-based brand brief or PDF</span>
+          <span class="bA" style="font-size:11px;">OPTIONAL</span>
+          <span style="font-size:12px;color:#8f9198;">Audience, tone, messaging, core conflict — text-based brand brief or PDF</span>
         </div>
-        <svg id="dnaChev" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#52525b;transition:transform .2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg id="dnaChev" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#8f9198;transition:transform .2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
       <div class="optBody" id="dnaBody">
         <div class="g2" style="margin-bottom:10px;">
-          <div><label class="lbl">Title <span style="color:#52525b;font-size:9px;">(film, campaign, or project name)</span></label><input class="inp" id="dnaTitle" placeholder="e.g. After Rain / Nova x Glow Campaign" oninput="save()"/></div>
+          <div><label class="lbl">Title <span style="color:#8f9198;font-size:11px;">(film, campaign, or project name)</span></label><input class="inp" id="dnaTitle" placeholder="e.g. After Rain / Nova x Glow Campaign" oninput="save()"/></div>
           <div><label class="lbl">Project / Brand Name</label><input class="inp" id="dnaName" placeholder="e.g. Nova Skincare / Short film" oninput="save()"/></div>
         </div>
-        <div style="margin-bottom:10px;"><label class="lbl">Core Message <span style="color:#52525b;font-size:9px;">(what must audience feel / think / do after watching?)</span></label>
+        <div style="margin-bottom:10px;"><label class="lbl">Core Message <span style="color:#8f9198;font-size:11px;">(what must audience feel / think / do after watching?)</span></label>
         <input class="inp" id="dnaCoreMessage" placeholder="e.g. Feel that skincare can be simple and joyful, not complicated" oninput="save()"/></div>
         <div style="margin-bottom:10px;"><label class="lbl">Pain Point / Central Conflict</label>
         <input class="inp" id="dnaPainPoint" placeholder="e.g. Audience feels overwhelmed by too many skincare steps" oninput="save()"/></div>
@@ -312,17 +410,17 @@ textarea.inp{resize:vertical;min-height:70px;}
           </div>
           <div><label class="lbl">Custom Instructions</label><input class="inp" id="dnaInstructions" placeholder="e.g. Product in first 3s. No direct camera eye contact." oninput="save()"/></div>
         </div>
-        <div style="margin-top:12px;border-top:1px solid #2a2e2a;padding-top:12px;">
-          <div style="font-size:11px;color:#52525b;margin-bottom:8px;">Have a brand guideline <strong style="color:#71717a;">PDF</strong> or text document? Generate an extraction prompt → paste to AI → auto-fill fields below. <span style="color:#3f3f46;">For visual brand guides (images, moodboards) → use Visual Style Reference above.</span></div>
+        <div style="margin-top:12px;border-top:1px solid #27292d;padding-top:12px;">
+          <div style="font-size:12px;color:#8f9198;margin-bottom:8px;">Have a brand guideline <strong style="color:#b4b6bc;">PDF</strong> or text document? Generate an extraction prompt → paste to AI → auto-fill fields below. <span style="color:#8f9198;">For visual brand guides (images, moodboards) → use Visual Style Reference above.</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btnG" style="font-size:11px;" onclick="genBrandPrompt()">&#128196; Generate Brand DNA Extraction Prompt</button>
+            <button class="btnG" style="font-size:12px;" onclick="genBrandPrompt()">Generate Brand DNA Extraction Prompt</button>
             <button class="cpBtn" id="brandExtCpBtn" style="position:static;display:none;" onclick="cpEl('brandExtPrompt',this)">Copy Prompt</button>
           </div>
-          <textarea id="brandExtPrompt" class="inp" rows="3" style="display:none;font-family:JetBrains Mono;font-size:10px;margin-top:8px;" readonly></textarea>
+          <textarea id="brandExtPrompt" class="inp" rows="3" style="display:none;font-family:JetBrains Mono;font-size:12px;margin-top:8px;" readonly></textarea>
           <div id="brandPasteWrap" style="margin-top:10px;">
             <label class="lbl">Paste AI Response to auto-fill DNA fields:</label>
-            <textarea id="brandPasteField" class="inp" rows="4" placeholder="Paste the AI response here (TITLE: ... BRAND_NAME: ... etc)..." style="font-size:11px;margin-bottom:8px;"></textarea>
-            <button class="btnG" style="font-size:11px;" onclick="parseBrandResponse()">&#8594; Auto-fill DNA Fields</button>
+            <textarea id="brandPasteField" class="inp" rows="4" placeholder="Paste the AI response here (TITLE: ... BRAND_NAME: ... etc)..." style="font-size:12px;margin-bottom:8px;"></textarea>
+            <button class="btnG" style="font-size:12px;" onclick="parseBrandResponse()">&#8594; Auto-fill DNA Fields</button>
           </div>
         </div>
       </div>
@@ -333,35 +431,35 @@ textarea.inp{resize:vertical;min-height:70px;}
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:13px;font-weight:600;color:#e4e4e7;">Characters</span>
-          <span class="bA" style="font-size:9px;">OPTIONAL</span>
+          <span class="bA" style="font-size:11px;">OPTIONAL</span>
         </div>
-        <button class="btnG" style="font-size:11px;" id="addCharBtn" onclick="addChar()">+ Add Character</button>
+        <button class="btnG" style="font-size:12px;" id="addCharBtn" onclick="addChar()">+ Add Character</button>
       </div>
-      <div id="charModeHint" style="background:#141714;border:1px solid #3b82f633;border-radius:6px;padding:9px;font-size:11px;color:#60a5fa;margin-bottom:10px;line-height:1.5;">
+      <div id="charModeHint" style="background:#131416;border:1px solid #34363b;border-radius:6px;padding:9px;font-size:12px;color:#b4b6bc;margin-bottom:10px;line-height:1.5;">
         &#9432; <span id="charHintText">Upload photo to AI → paste "Generate Analyze Prompt" → paste AI response as description</span>
       </div>
       <div id="charList"></div>
-      <div id="charEmpty" style="font-size:12px;color:#52525b;text-align:center;padding:14px 0;">No characters — leave empty for B-roll only or no specific character</div>
+      <div id="charEmpty" style="font-size:12px;color:#8f9198;text-align:center;padding:14px 0;">No characters — leave empty for B-roll only or no specific character</div>
     </div>
 
     <!-- Virality Brief -->
-    <div class="card" style="margin-bottom:12px;border-color:#7c3aed33;">
+    <div class="card" style="margin-bottom:12px;border-color:#34363b;">
       <div class="optHdr" onclick="togOpt('viral')">
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:13px;font-weight:600;color:#e4e4e7;">&#128200; Virality Brief</span>
-          <span class="bP" style="font-size:9px;">TREND RESEARCH</span>
+          <h3 class="cardT">Virality brief</h3>
+          <span class="bA" style="font-size:11px;">OPTIONAL</span><span style="font-size:12px;color:#8f9198;">Trend research for hooks and formats</span>
         </div>
-        <svg id="viralChev" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#52525b;transition:transform .2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg id="viralChev" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#8f9198;transition:transform .2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
       <div class="optBody" id="viralBody">
-        <div style="background:#141714;border:1px solid #7c3aed33;border-radius:6px;padding:10px;font-size:11px;color:#a1a1aa;margin-bottom:10px;line-height:1.6;">
-          <strong style="color:#a78bfa;">How it works:</strong><br>
+        <div style="background:#131416;border:1px solid #34363b;border-radius:6px;padding:10px;font-size:12px;color:#a1a1aa;margin-bottom:10px;line-height:1.6;">
+          <strong style="color:#b4b6bc;">How it works:</strong><br>
           1. Click "Generate Virality Prompt" → copy → paste into <strong style="color:#e4e4e7;">ChatGPT</strong><br>
           2. ChatGPT researches current trends and returns insights + a Trend Summary<br>
           3. Copy the <strong style="color:#a3e635;">Trend Summary</strong> → paste into the field below<br>
           4. Go to <strong style="color:#e4e4e7;">Story Prompt</strong> below → Generate → the trend data will be injected automatically
         </div>
-        <button class="btnG" style="margin-bottom:10px;" id="viralBtn" onclick="genViralPrompt()">&#128200; Generate Virality Prompt</button>
+        <button class="btnG" style="margin-bottom:10px;" id="viralBtn" onclick="genViralPrompt()">Generate Virality Prompt</button>
         <div id="viralPromptWrap" style="display:none;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
             <label class="lbl" style="margin:0;">Copy this prompt → paste to ChatGPT</label>
@@ -370,7 +468,7 @@ textarea.inp{resize:vertical;min-height:70px;}
           <div class="pbox" id="viralPromptBox" style="min-height:100px;"></div>
         </div>
         <div style="margin-top:12px;">
-          <label class="lbl">Virality Notes <span style="color:#52525b;font-size:9px;">Paste ChatGPT Trend Summary here — injected into Story Prompt</span></label>
+          <label class="lbl">Virality Notes <span style="color:#8f9198;font-size:11px;">Paste ChatGPT Trend Summary here — injected into Story Prompt</span></label>
           <textarea class="inp" id="viralNotes" rows="3" placeholder="e.g. Strong hook formats: 'what nobody tells you about X'. Trending angle: behind-the-scenes authenticity. Peak engagement: 15-30s with a twist at 10s mark..." oninput="save()"></textarea>
         </div>
       </div>
@@ -379,64 +477,13 @@ textarea.inp{resize:vertical;min-height:70px;}
     <!-- Story Prompt Generator -->
     <div class="card" style="margin-bottom:12px;border-color:#84CC1633;">
       <div style="margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="bA">STORY PROMPT</span>
-        <span style="font-size:10px;color:#52525b;">Copy → paste to ChatGPT / Claude / Gemini</span>
+        <h3 class="cardT">Story prompt</h3>
+        <span style="font-size:12px;color:#8f9198;">Copy → paste to ChatGPT / Claude / Gemini</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <button class="aiTab on" id="aiC" onclick="setAI('chatgpt',this)">ChatGPT</button>
         <button class="aiTab" id="aiCl" onclick="setAI('claude',this)">Claude</button>
         <button class="aiTab" id="aiG" onclick="setAI('gemini',this)">Gemini</button>
-      </div>
-      <div id="dramaPanel" style="display:none;border:1px solid #3f3f46;border-radius:8px;padding:10px;margin-bottom:10px;background:#141414;">
-        <div style="font-size:11px;font-weight:600;color:#f0abfc;margin-bottom:8px;">&#127916; DRAMA REEL &mdash; Brand Integration</div>
-        <select class="inp" id="dramaBrandMode" onchange="save()">
-          <option value="ambient">Ambient &mdash; brand lives in the world, never named, never the point (default)</option>
-          <option value="none">None &mdash; pure drama, no product or commercial message at all</option>
-          <option value="payoff">Late payoff &mdash; pure drama, brand lands only in the final beat</option>
-        </select>
-        <div style="font-size:10px;color:#52525b;margin-top:4px;">All three modes forbid pack-shots, logo framing and slogans in dialogue. On <b>None</b>, the brand name and core message are stripped from the script prompt entirely.</div>
-      </div>
-      <div id="mvPanel" style="display:none;border:1px solid #3f3f46;border-radius:8px;padding:10px;margin-bottom:10px;background:#141414;">
-        <div style="font-size:11px;font-weight:600;color:#a3e635;margin-bottom:8px;">&#127925; MUSIC VIDEO MODE &mdash; Song Structure &amp; Energy</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-          <div>
-            <label class="lbl">MV Genre Treatment</label>
-            <select class="inp" id="mvGenre"></select>
-            <div id="mvGenreDesc" style="font-size:10px;color:#52525b;margin-top:4px;min-height:14px;"></div>
-          </div>
-          <div>
-            <label class="lbl">Structure Template</label>
-            <select class="inp" id="mvTemplate"></select>
-            <div style="font-size:10px;color:#52525b;margin-top:4px;">Template pre-fills the table below &mdash; edit freely for your own song.</div>
-          </div>
-        </div>
-        <div id="mvSections"></div>
-        <button class="btnG" id="mvAddSection" type="button" style="margin-top:6px;">+ Add Section</button>
-        <div style="font-size:10px;color:#52525b;margin-top:6px;">Energy 1 = still/ambient &middot; 5 = maximum/drop. One dominant camera motion per shot &mdash; dynamism comes from many short shots, not stacked moves.</div>
-        <div style="border-top:1px solid #2a2e2a;margin-top:10px;padding-top:10px;">
-          <label class="lbl">&#127911; Music Reference (optional &mdash; lagunya seperti lagu siapa, vibe-nya gimana, genre twist)</label>
-          <textarea class="inp" id="mvMusicNotes" rows="2" placeholder="e.g. vibe-nya kayak lagu X dari artis Y, slow romantic koplo, female vocal, nuansa 90an... (nama artis boleh — AI tool akan menerjemahkannya)"></textarea>
-          <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
-            <button class="btnG" id="mvSunoBtn" type="button">&#127925; Generate Suno Prompt</button>
-            <button class="btnG" id="mvSunoCp" type="button" style="display:none;" onclick="cpEl('mvSunoBox',this)">&#128203; Copy</button>
-          </div>
-          <div class="sBox" id="mvSunoBox" style="display:none;margin-top:8px;white-space:pre-wrap;"></div>
-          <div style="border-top:1px solid #2a2e2a;margin-top:10px;padding-top:10px;">
-            <div style="font-size:11px;font-weight:600;color:#a3e635;margin-bottom:6px;">&#9201; AUDIO SYNC &mdash; after the song is generated</div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button class="btnG" id="mvAudioBtn" type="button">&#127911; Audio Analysis Prompt</button>
-              <button class="btnG" id="mvAudioCp" type="button" style="display:none;" onclick="cpEl('mvAudioBox',this)">&#128203; Copy</button>
-              <label class="lbl" style="margin:0;white-space:nowrap;">Song End</label>
-              <input class="inp" id="mvSongEnd" placeholder="3:42" style="width:70px;">
-            </div>
-            <div class="sBox" id="mvAudioBox" style="display:none;margin-top:8px;white-space:pre-wrap;"></div>
-            <textarea class="inp" id="mvTsPaste" rows="2" placeholder="Paste the AI tool's timestamp result here, then Import..." style="margin-top:8px;"></textarea>
-            <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
-              <button class="btnG" id="mvTsImport" type="button">&#8595; Import Timestamps</button>
-              <span id="mvTsMsg" style="font-size:10px;color:#71717a;"></span>
-            </div>
-          </div>
-        </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
         <label class="lbl" style="margin:0;white-space:nowrap;">Scenes:</label>
@@ -445,8 +492,8 @@ textarea.inp{resize:vertical;min-height:70px;}
       </div>
       <div class="sBox" id="storyBox">Click "Generate" to build your story prompt...</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button class="btnP" onclick="genStory()">&#9889; Generate Story Prompt</button>
-        <button class="btnG" id="storyCpBtn" onclick="cpEl('storyBox',this)" style="display:none;">&#128203; Copy</button>
+        <button class="btnP" onclick="genStory()">Generate Story Prompt</button>
+        <button class="btnG" id="storyCpBtn" onclick="cpEl('storyBox',this)" style="display:none;">Copy</button>
       </div>
     </div>
 
@@ -459,20 +506,20 @@ textarea.inp{resize:vertical;min-height:70px;}
   <div id="sec-scenes" class="panel">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
       <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#4361EE;">SCENE EDITOR</div>
-        <div style="font-size:12px;color:#52525b;">Import script from Story Builder · refine camera & technical specs per scene</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#ececef;">SCENE EDITOR</div>
+        <div style="font-size:12px;color:#8f9198;">Import script from Story Builder · refine camera & technical specs per scene</div>
       </div>
       <button class="btnG" onclick="addScene()">+ Add Scene</button>
     </div>
 
     <!-- Import -->
-    <div class="card" style="margin-bottom:12px;border-color:#3b82f633;">
+    <div class="card" style="margin-bottom:12px;border-color:#34363b;">
       <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;">
-        <span class="bB">IMPORT SCRIPT</span>
-        <span style="font-size:10px;color:#52525b;">Paste AI output → auto-populate scenes</span>
+        <h3 class="cardT">Import script</h3>
+        <span style="font-size:12px;color:#8f9198;">Paste AI output → auto-populate scenes</span>
       </div>
-      <div style="background:#141714;border:1px solid #3b82f633;border-radius:6px;padding:9px;font-size:10px;color:#60a5fa;margin-bottom:8px;line-height:1.5;">
-        Format: <code style="color:#93c5fd;">SCENE_01 | TITLE: ... | BEAT: ... | LOCATION: ... | TIME: ... | CHARACTER: ... | ACTION: ... | DIALOG: ... | MOOD: ... | DURATION: ...</code>
+      <div style="background:#131416;border:1px solid #34363b;border-radius:6px;padding:9px;font-size:12px;color:#b4b6bc;margin-bottom:8px;line-height:1.5;">
+        Format: <code style="color:#b4b6bc;">SCENE_01 | TITLE: ... | BEAT: ... | LOCATION: ... | TIME: ... | CHARACTER: ... | ACTION: ... | DIALOG: ... | MOOD: ... | DURATION: ...</code>
       </div>
       <textarea class="inp" id="importField" rows="4" placeholder="Paste AI-generated script here..."></textarea>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
@@ -483,22 +530,22 @@ textarea.inp{resize:vertical;min-height:70px;}
     </div>
 
     <!-- Technical Suggestions — AI fills shot type/movement/camera/lens/lighting per scene, editable after -->
-    <div class="card" style="margin-bottom:12px;border-color:#7c3aed33;">
+    <div class="card" style="margin-bottom:12px;border-color:#34363b;">
       <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="bP">TECHNICAL SUGGESTIONS</span>
-        <span style="font-size:10px;color:#52525b;">AI fills shot type, movement, camera, lens, lighting per scene — you can edit anything after</span>
+        <h3 class="cardT">Technical suggestions</h3>
+        <span style="font-size:12px;color:#8f9198;">AI fills shot type, movement, camera, lens, lighting per scene — you can edit anything after</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="btnP" onclick="genSceneTechPrompt()">&#9889; Generate Technical Suggestions</button>
-        <button class="btnG" id="techPromptCpBtn" onclick="cpEl('techPromptBox',this)" style="display:none;">&#128203; Copy</button>
-        <button class="btnG" id="techExpandBtn" onclick="togTechBox()" style="display:none;font-size:11px;">Expand &#9662;</button>
-        <button class="btnG" onclick="clearTechSuggestions()" style="font-size:11px;">&#10005; Clear</button>
+        <button class="btnP" onclick="genSceneTechPrompt()">Generate Technical Suggestions</button>
+        <button class="btnG" id="techPromptCpBtn" onclick="cpEl('techPromptBox',this)" style="display:none;">Copy</button>
+        <button class="btnG" id="techExpandBtn" onclick="togTechBox()" style="display:none;font-size:12px;">Expand &#9662;</button>
+        <button class="btnG" onclick="clearTechSuggestions()" style="font-size:12px;">&#10005; Clear</button>
       </div>
       <div class="sBox" id="techPromptBox" style="display:none;"></div>
       <div id="techPasteWrap" style="margin-top:10px;display:none;">
         <label class="lbl">Paste AI Response Here</label>
         <textarea id="techPasteField" class="inp" rows="4" placeholder="Paste the SCENE_ lines the AI returned..." style="margin-bottom:8px;"></textarea>
-        <button class="btnG" style="font-size:11px;" onclick="parseSceneTechSuggestions()">&#8594; Apply Suggestions</button>
+        <button class="btnG" style="font-size:12px;" onclick="parseSceneTechSuggestions()">&#8594; Apply Suggestions</button>
       </div>
       <div id="techApplyRes" style="display:none;margin-top:8px;padding:7px 12px;background:#16a34a22;border:1px solid #16a34a33;border-radius:6px;font-size:12px;color:#4ade80;"></div>
     </div>
@@ -507,13 +554,13 @@ textarea.inp{resize:vertical;min-height:70px;}
     <div id="scEmpty" class="card" style="text-align:center;padding:36px 20px;">
       <div style="font-size:30px;margin-bottom:8px;">&#127916;</div>
       <div style="color:#a1a1aa;font-weight:500;margin-bottom:5px;">No scenes yet</div>
-      <div style="font-size:12px;color:#52525b;margin-bottom:14px;">Import from Story Builder or add manually</div>
+      <div style="font-size:12px;color:#8f9198;margin-bottom:14px;">Import from Story Builder or add manually</div>
       <button class="btnP" onclick="addScene()">+ Add Scene</button>
     </div>
 
     <div style="display:flex;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:8px;">
       <button class="btnG" onclick="goTo('story')">&#8592; Back</button>
-      <button class="btnP" onclick="goTo('output')">&#9889; Generate Output &#8594;</button>
+      <button class="btnP" onclick="goTo('output')">Generate Output &#8594;</button>
     </div>
   </div>
 
@@ -521,16 +568,16 @@ textarea.inp{resize:vertical;min-height:70px;}
   <div id="sec-output" class="panel">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
       <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#2DD4BF;">AI OUTPUT</div>
-        <div style="font-size:12px;color:#52525b;">Final prompts ready to copy → paste into Kling, Seedance, or GPT Image 2</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#ececef;">AI OUTPUT</div>
+        <div style="font-size:12px;color:#8f9198;">Final prompts ready to copy → paste into Kling, Seedance, or GPT Image 2</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div class="outToggle" style="border-color:#3b82f633;">
+        <div class="outToggle" style="border-color:#34363b;">
           <button class="outBtn on" id="vidImg2" onclick="setVidMode('img2vid',this)" title="Image already generated — only animate, skip character description in video prompt">Img&#8594;Vid</button>
           <button class="outBtn" id="vidTxt2" onclick="setVidMode('txt2vid',this)" title="Generate video from text — include character description">Txt&#8594;Vid</button>
         </div>
         <button class="btnG" onclick="genAll()">&#8634; Regen</button>
-        <select class="inp" id="exportImgModel" onchange="save()" title="Image model written into the production file" style="width:auto;font-size:11px;padding:5px 8px;">
+        <select class="inp" id="exportImgModel" onchange="save()" title="Image model written into the production file" style="width:auto;font-size:12px;padding:5px 8px;">
           <option value="gpt_image_2">GPT Image 2</option>
           <option value="nano_banana_pro">Nano Banana Pro</option>
         </select>
@@ -550,18 +597,18 @@ textarea.inp{resize:vertical;min-height:70px;}
   <!-- ══ STORYBOARD WORKFLOW (Image-Anchored) ══ -->
   <div id="sec-storyboard" class="panel">
     <div style="margin-bottom:14px;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#8B5CF6;">STORYBOARD WORKFLOW</div>
-      <div style="font-size:12px;color:#52525b;">Build panel-by-panel storyboard image → generate & animate in Seedance</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#ececef;">STORYBOARD WORKFLOW</div>
+      <div style="font-size:12px;color:#8f9198;">Build panel-by-panel storyboard image → generate & animate in Seedance</div>
     </div>
 
     <!-- Creative Direction (global mood) -->
     <div class="card" style="margin-bottom:12px;">
       <div class="optHdr" onclick="togOpt('sbCreative')">
-        <span class="bP">CREATIVE DIRECTION</span>
-        <span id="sbCreativeChev" style="font-size:11px;color:#52525b;transition:transform .2s;">&#9660;</span>
+        <h3 class="cardT">Creative direction</h3>
+        <span id="sbCreativeChev" style="font-size:12px;color:#8f9198;transition:transform .2s;">&#9660;</span>
       </div>
       <div class="optBody op" id="sbCreativeBody">
-        <div style="font-size:11px;color:#52525b;margin:8px 0 10px;">Overall mood across every panel — how it should feel, not what happens. Selecting a Narrative Arc template below will suggest defaults here, but everything stays editable.</div>
+        <div style="font-size:12px;color:#8f9198;margin:8px 0 10px;">Overall mood across every panel — how it should feel, not what happens. Selecting a Narrative Arc template below will suggest defaults here, but everything stays editable.</div>
         <div class="g2" style="margin-bottom:10px;">
           <div>
             <label class="lbl">Duration</label>
@@ -573,7 +620,7 @@ textarea.inp{resize:vertical;min-height:70px;}
             </select>
           </div>
           <div>
-            <label class="lbl">Vibe <span style="color:#52525b;font-size:9px;">→ overall tone/mood in every prompt</span></label>
+            <label class="lbl">Vibe <span style="color:#8f9198;font-size:11px;">→ overall tone/mood in every prompt</span></label>
             <select class="inp" id="sbVibe" onchange="save()">
               <option value="high-energy">High-energy</option>
               <option value="calm and aspirational" selected>Calm and aspirational</option>
@@ -592,7 +639,7 @@ textarea.inp{resize:vertical;min-height:70px;}
         </div>
         <div class="g2" style="margin-bottom:10px;">
           <div>
-            <label class="lbl">Pacing / Cut Style <span style="color:#52525b;font-size:9px;">→ rhythm between panels/shots</span></label>
+            <label class="lbl">Pacing / Cut Style <span style="color:#8f9198;font-size:11px;">→ rhythm between panels/shots</span></label>
             <select class="inp" id="sbCutStyle" onchange="renderCutStyleDesc();save()">
               <option value="rhythmic">Rhythmic</option>
               <option value="quick snappy">Quick snappy</option>
@@ -603,10 +650,10 @@ textarea.inp{resize:vertical;min-height:70px;}
               <option value="escalating momentum">Escalating momentum</option>
               <option value="pulse-and-release">Pulse-and-release</option>
             </select>
-            <div id="sbCutStyleDesc" style="font-size:10px;color:#71717a;margin-top:4px;line-height:1.4;"></div>
+            <div id="sbCutStyleDesc" style="font-size:12px;color:#b4b6bc;margin-top:4px;line-height:1.4;"></div>
           </div>
           <div>
-            <label class="lbl">Color Grade <span style="color:#52525b;font-size:9px;">→ image grading/look</span></label>
+            <label class="lbl">Color Grade <span style="color:#8f9198;font-size:11px;">→ image grading/look</span></label>
             <select class="inp" id="sbColorGrade" onchange="save()">
               <option value="vibrant summer">Vibrant summer</option>
               <option value="warm golden hour" selected>Warm golden hour</option>
@@ -622,12 +669,12 @@ textarea.inp{resize:vertical;min-height:70px;}
           </div>
         </div>
         <div style="margin-bottom:4px;">
-          <label class="lbl">Capture Style <span style="color:#52525b;font-size:9px;">→ camera behavior + framing philosophy + realism level, switches list based on Realistic/Animated mode</span></label>
+          <label class="lbl">Capture Style <span style="color:#8f9198;font-size:11px;">→ camera behavior + framing philosophy + realism level, switches list based on Realistic/Animated mode</span></label>
           <select class="inp" id="sbCaptureStyle" onchange="renderCaptureStyleDesc();save()"></select>
-          <div id="sbCaptureStyleDesc" style="font-size:10px;color:#71717a;margin-top:4px;line-height:1.4;"></div>
+          <div id="sbCaptureStyleDesc" style="font-size:12px;color:#b4b6bc;margin-top:4px;line-height:1.4;"></div>
         </div>
         <div style="margin-top:10px;">
-          <label class="lbl">Output Aspect Ratio <span style="color:#52525b;font-size:9px;">→ intended delivery format. The storyboard sheet itself stays landscape for readability, but panel composition + all animation prompts (Seedance/Kling/Whole Movement) target this ratio</span></label>
+          <label class="lbl">Output Aspect Ratio <span style="color:#8f9198;font-size:11px;">→ intended delivery format. The storyboard sheet itself stays landscape for readability, but panel composition + all animation prompts (Seedance/Kling/Whole Movement) target this ratio</span></label>
           <select class="inp" id="sbOutputAspectRatio" onchange="save()">
             <option value="16:9">16:9 — Landscape (YouTube, Cinema)</option>
             <option value="9:16">9:16 — Vertical (Reels, TikTok, Shorts)</option>
@@ -639,16 +686,16 @@ textarea.inp{resize:vertical;min-height:70px;}
     </div>
 
     <!-- Narrative Arc (creative direction for AI panel generation) -->
-    <div class="card" style="margin-bottom:12px;border-color:#7c3aed33;">
+    <div class="card" style="margin-bottom:12px;border-color:#34363b;">
       <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="bP">NARRATIVE ARC</span>
-        <span style="font-size:10px;color:#52525b;">Story shape + what to avoid — sent to AI so panels aren't generic or repetitive</span>
+        <h3 class="cardT">Narrative arc</h3>
+        <span style="font-size:12px;color:#8f9198;">Story shape + what to avoid — sent to AI so panels aren't generic or repetitive</span>
       </div>
       <label class="lbl">Genre / Format Template</label>
       <select class="inp" id="sbNarrativeTemplate" style="margin-bottom:10px;" onchange="applyNarrativeTemplate(this.value)">
         <option value="">Select a template...</option>
       </select>
-      <label class="lbl">Arc Instructions <span style="color:#52525b;font-size:9px;">(editable — prefilled from template above)</span></label>
+      <label class="lbl">Arc Instructions <span style="color:#8f9198;font-size:11px;">(editable — prefilled from template above)</span></label>
       <textarea class="inp" id="sbNarrativeArc" rows="4" placeholder="Describe the emotional/structural arc and what to avoid..."></textarea>
     </div>
 
@@ -656,7 +703,7 @@ textarea.inp{resize:vertical;min-height:70px;}
     <div class="card" style="margin-bottom:12px;">
       <div class="g2">
         <div>
-          <label class="lbl">In-Frame Caption <span style="color:#52525b;font-size:9px;">optional — many users add text in editing instead</span></label>
+          <label class="lbl">In-Frame Caption <span style="color:#8f9198;font-size:11px;">optional — many users add text in editing instead</span></label>
           <select class="inp" id="sbCaptionMode" onchange="save()">
             <option value="none">None — no baked-in text</option>
             <option value="ad_storyboard">Ad Storyboard — headline + subtext system</option>
@@ -670,10 +717,10 @@ textarea.inp{resize:vertical;min-height:70px;}
     </div>
 
     <!-- Script reference (convenience, not auto-parsed) -->
-    <div class="card" style="margin-bottom:12px;border-color:#3b82f633;">
+    <div class="card" style="margin-bottom:12px;border-color:#34363b;">
       <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;">
-        <span class="bB">SCRIPT REFERENCE</span>
-        <span style="font-size:10px;color:#52525b;">Paste your script here — used as source material for panel generation</span>
+        <h3 class="cardT">Script reference</h3>
+        <span style="font-size:12px;color:#8f9198;">Paste your script here — used as source material for panel generation</span>
       </div>
       <textarea class="inp" id="sbScriptRef" rows="4" placeholder="Paste your generated script here..."></textarea>
     </div>
@@ -681,21 +728,21 @@ textarea.inp{resize:vertical;min-height:70px;}
     <!-- Generate panel breakdown prompt -->
     <div class="card" style="margin-bottom:12px;border-color:#84CC1633;">
       <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="bA">PANEL BREAKDOWN PROMPT</span>
-        <span style="font-size:10px;color:#52525b;">Copy → paste to ChatGPT / Claude / Gemini → paste response back below</span>
+        <h3 class="cardT">Panel breakdown prompt</h3>
+        <span style="font-size:12px;color:#8f9198;">Copy → paste to ChatGPT / Claude / Gemini → paste response back below</span>
       </div>
       <div class="sBox" id="sbPanelPromptBox">Click "Generate" to build the panel breakdown prompt...</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button class="btnP" onclick="genPanelBreakdownPrompt()">&#9889; Generate Panel Prompt</button>
-        <button class="btnG" id="sbPanelPromptCpBtn" onclick="cpEl('sbPanelPromptBox',this)" style="display:none;">&#128203; Copy</button>
+        <button class="btnP" onclick="genPanelBreakdownPrompt()">Generate Panel Prompt</button>
+        <button class="btnG" id="sbPanelPromptCpBtn" onclick="cpEl('sbPanelPromptBox',this)" style="display:none;">Copy</button>
       </div>
     </div>
 
     <!-- Import parsed panels -->
     <div class="card" style="margin-bottom:12px;border-color:#16a34a33;">
       <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;">
-        <span class="bG">IMPORT PANELS</span>
-        <span style="font-size:10px;color:#52525b;">Paste the AI response here</span>
+        <h3 class="cardT">Import panels</h3>
+        <span style="font-size:12px;color:#8f9198;">Paste the AI response here</span>
       </div>
       <textarea class="inp" id="sbImportField" rows="4" placeholder="Paste AI-generated PANEL_ lines here..."></textarea>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
@@ -707,13 +754,13 @@ textarea.inp{resize:vertical;min-height:70px;}
 
     <!-- Panels -->
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-      <span class="bA">PANELS</span>
+      <h3 class="cardT">Panels</h3>
       <button class="btnG" onclick="addPanel()">+ Add Panel Manually</button>
     </div>
     <div id="panelList"></div>
     <div id="panelEmpty" class="card" style="text-align:center;padding:30px 20px;">
       <div style="color:#a1a1aa;font-weight:500;margin-bottom:5px;">No panels yet</div>
-      <div style="font-size:12px;color:#52525b;margin-bottom:14px;">Generate a panel prompt above, or add manually</div>
+      <div style="font-size:12px;color:#8f9198;margin-bottom:14px;">Generate a panel prompt above, or add manually</div>
       <button class="btnP" onclick="addPanel()">+ Add Panel</button>
     </div>
 
@@ -721,27 +768,27 @@ textarea.inp{resize:vertical;min-height:70px;}
     <div class="card" style="margin-top:14px;margin-bottom:14px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
         <span class="bG">OUTPUT</span>
-        <button class="btnP" onclick="genStoryboard()">&#9889; Generate Storyboard Prompts</button>
+        <button class="btnP" onclick="genStoryboard()">Generate Storyboard Prompts</button>
       </div>
       <div id="sbOutBox">
-        <div style="text-align:center;padding:24px 12px;color:#52525b;font-size:12px;">Add panels and generate.</div>
+        <div style="text-align:center;padding:24px 12px;color:#8f9198;font-size:12px;">Add panels and generate.</div>
       </div>
     </div>
 
     <!-- Whole Movement Prompt — used AFTER the storyboard grid image is finished, animates the whole image end-to-end -->
-    <div class="card" style="margin-bottom:14px;border-color:#7c3aed33;">
+    <div class="card" style="margin-bottom:14px;border-color:#34363b;">
       <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="bP">WHOLE MOVEMENT PROMPT</span>
-        <span style="font-size:10px;color:#52525b;">Use once your storyboard image is finished — one flowing paragraph to animate the whole grid in Seedance</span>
+        <h3 class="cardT">Whole movement prompt</h3>
+        <span style="font-size:12px;color:#8f9198;">Use once your storyboard image is finished — one flowing paragraph to animate the whole grid in Seedance</span>
       </div>
       <div class="sBox" id="sbWholePromptBox">Click "Generate" to build the animation treatment prompt...</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;margin-bottom:14px;">
-        <button class="btnP" onclick="genWholeMovementPrompt()">&#9889; Generate Whole Movement Prompt</button>
-        <button class="btnG" id="sbWholePromptCpBtn" onclick="cpEl('sbWholePromptBox',this)" style="display:none;">&#128203; Copy</button>
+        <button class="btnP" onclick="genWholeMovementPrompt()">Generate Whole Movement Prompt</button>
+        <button class="btnG" id="sbWholePromptCpBtn" onclick="cpEl('sbWholePromptBox',this)" style="display:none;">Copy</button>
       </div>
       <label class="lbl">Paste AI Response Here</label>
       <textarea class="inp" id="sbWholeResultField" rows="3" placeholder="Paste the animation treatment paragraph the AI wrote..." style="margin-bottom:8px;"></textarea>
-      <button class="btnG" style="font-size:11px;margin-bottom:10px;" onclick="saveWholeMovementResult()">&#8594; Save Result</button>
+      <button class="btnG" style="font-size:12px;margin-bottom:10px;" onclick="saveWholeMovementResult()">&#8594; Save Result</button>
       <div id="sbWholeResultBox"></div>
     </div>
 
@@ -751,23 +798,23 @@ textarea.inp{resize:vertical;min-height:70px;}
   <!-- ══ AI DIRECTOR PRO ══ -->
   <div id="sec-aidirector" class="panel">
     <div style="margin-bottom:14px;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#F97316;">AI DIRECTOR PRO</div>
-      <div style="font-size:12px;color:#52525b;">Generate AI instructions for video direction (Seedance) and image creation (Banana Pro) — paste into Claude or ChatGPT with your reference images</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#ececef;">AI DIRECTOR PRO</div>
+      <div style="font-size:12px;color:#8f9198;">Generate AI instructions for video direction (Seedance) and image creation (Banana Pro) — paste into Claude or ChatGPT with your reference images</div>
     </div>
 
     <div style="display:flex;gap:8px;margin-bottom:14px;">
-      <button class="navBtn on" id="aidSubBtnCinema" onclick="aidGoToSub('cinema')">&#127909; Video Director</button>
-      <button class="navBtn" id="aidSubBtnBanana" onclick="aidGoToSub('banana')">&#128247; Image Director</button>
+      <button class="navBtn on" id="aidSubBtnCinema" onclick="aidGoToSub('cinema')"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Video Director</button>
+      <button class="navBtn" id="aidSubBtnBanana" onclick="aidGoToSub('banana')"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Image Director</button>
     </div>
 
     <!-- VIDEO DIRECTOR (Cinema Worldbuilder) -->
     <div id="aidSub-cinema" class="aidSub">
-      <div class="card" style="margin-bottom:14px;border-color:#3b82f633;">
-        <div style="font-size:11px;color:#60a5fa;display:flex;flex-wrap:wrap;gap:4px 10px;">
-          <span>① Pick/Skip Scene</span><span style="color:#3f3f46;">→</span>
-          <span>② Generate Instruction</span><span style="color:#3f3f46;">→</span>
-          <span>③ Run in ChatGPT/Claude</span><span style="color:#3f3f46;">→</span>
-          <span>④ Save Result</span><span style="color:#3f3f46;">→</span>
+      <div class="card" style="margin-bottom:14px;border-color:#34363b;">
+        <div style="font-size:12px;color:#b4b6bc;display:flex;flex-wrap:wrap;gap:4px 10px;">
+          <span>① Pick/Skip Scene</span><span style="color:#8f9198;">→</span>
+          <span>② Generate Instruction</span><span style="color:#8f9198;">→</span>
+          <span>③ Run in ChatGPT/Claude</span><span style="color:#8f9198;">→</span>
+          <span>④ Save Result</span><span style="color:#8f9198;">→</span>
           <span>⑤ Copy to Seedance/Higgsfield</span>
         </div>
       </div>
@@ -775,8 +822,8 @@ textarea.inp{resize:vertical;min-height:70px;}
       <div id="aidCinemaAssetWarning"></div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">① SCENE CONTEXT</div>
-        <div style="font-size:11px;color:#52525b;margin-bottom:10px;">Optionally pull context from an existing scene — auto-fills the instruction below. Skip if this is a standalone shot.</div>
+        <h3 class="cardT" style="margin-bottom:10px;">① Scene context</h3>
+        <div style="font-size:12px;color:#8f9198;margin-bottom:10px;">Optionally pull context from an existing scene — auto-fills the instruction below. Skip if this is a standalone shot.</div>
         <label class="lbl">Link to Scene (optional)</label>
         <select class="inp" id="aidCinemaScene" onchange="aidUpdateCinemaScene()" style="margin-bottom:10px;">
           <option value="">— No scene, standalone shot —</option>
@@ -785,14 +832,14 @@ textarea.inp{resize:vertical;min-height:70px;}
       </div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">SHOT SPECS</div>
+        <h3 class="cardT" style="margin-bottom:10px;">Shot specs</h3>
         <select class="inp" id="aidCinemaMode" onchange="aidCollectForm();save();" style="margin-bottom:6px;">
           <option value="">— Select Cinema Mode —</option>
         </select>
-        <div id="aidCinemaModeDesc" style="font-size:10px;color:#52525b;margin-bottom:10px;"></div>
+        <div id="aidCinemaModeDesc" style="font-size:12px;color:#8f9198;margin-bottom:10px;"></div>
         <div class="g2">
           <div>
-            <label class="lbl">Runtime <span style="color:#52525b;font-size:9px;">→ exact duration, not just "single shot"</span></label>
+            <label class="lbl">Runtime <span style="color:#8f9198;font-size:11px;">→ exact duration, not just "single shot"</span></label>
             <input class="inp" id="aidCinemaRuntime" placeholder="e.g. 8s, single shot" onchange="aidCollectForm();save();">
           </div>
           <div>
@@ -809,8 +856,8 @@ textarea.inp{resize:vertical;min-height:70px;}
       </div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">CHARACTER CONSISTENCY GATE</div>
-        <div style="font-size:11px;color:#52525b;margin-bottom:10px;">Answering this upfront means the AI won't need to ask it again.</div>
+        <h3 class="cardT" style="margin-bottom:10px;">Character consistency gate</h3>
+        <div style="font-size:12px;color:#8f9198;margin-bottom:10px;">Answering this upfront means the AI won't need to ask it again.</div>
         <label class="lbl">Match reference exactly, or can wardrobe/hair/expression change?</label>
         <select class="inp" id="aidCinemaMatchMode" onchange="aidCollectForm();save();" style="margin-bottom:10px;">
           <option value="">— Select —</option>
@@ -832,36 +879,36 @@ textarea.inp{resize:vertical;min-height:70px;}
 
       <div class="card" style="margin-bottom:14px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-          <span class="bG">② GENERATE INSTRUCTION</span>
-          <button class="btnP" onclick="genCinemaInstruction()">&#9889; Generate</button>
+          <h3 class="cardT">② Generate instruction</h3>
+          <button class="btnP" onclick="genCinemaInstruction()">Generate</button>
         </div>
-        <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:11px;color:#a1a1aa;cursor:pointer;">
+        <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:12px;color:#a1a1aa;cursor:pointer;">
           <input type="checkbox" id="aidCinemaWantPreview" onchange="aidCollectForm();save();" style="margin-top:2px;">
           <span>After the final video prompt, also offer a still preview image — with a structured locked/changed revision loop for visual feedback (wardrobe, framing, pose) and non-visual feedback (camera movement, story), revising until approved.</span>
         </label>
-        <div style="font-size:11px;color:#52525b;margin-bottom:10px;">Copy this, paste it into Claude or ChatGPT (③), attach your reference images there, answer any follow-up questions, then bring the final result back here (④).</div>
+        <div style="font-size:12px;color:#8f9198;margin-bottom:10px;">Copy this, paste it into Claude or ChatGPT (③), attach your reference images there, answer any follow-up questions, then bring the final result back here (④).</div>
         <textarea class="inp" id="aidCinemaInstructionBox" rows="10" readonly placeholder="Generate to see the instruction — copy it, paste into Claude or ChatGPT along with your reference images."></textarea>
-        <button class="btnG" id="aidCinemaCpBtn" style="display:none;margin-top:8px;font-size:11px;" onclick="cpEl('aidCinemaInstructionBox',this)">&#128203; Copy</button>
+        <button class="btnG" id="aidCinemaCpBtn" style="display:none;margin-top:8px;font-size:12px;" onclick="cpEl('aidCinemaInstructionBox',this)">Copy</button>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">④ PASTE AI RESULT</div>
-        <div style="font-size:11px;color:#52525b;margin-bottom:10px;">Paste the final prompt the AI wrote (the 10 labeled blocks, Scene & Mood through Camera Capture). The app will split it into copyable sections automatically.</div>
+        <h3 class="cardT" style="margin-bottom:10px;">④ Paste AI result</h3>
+        <div style="font-size:12px;color:#8f9198;margin-bottom:10px;">Paste the final prompt the AI wrote (the 10 labeled blocks, Scene & Mood through Camera Capture). The app will split it into copyable sections automatically.</div>
         <textarea class="inp" id="aidCinemaResultField" rows="6" placeholder="Paste the full prompt the AI generated (with the 10 labeled blocks)..." style="margin-bottom:8px;"></textarea>
-        <button class="btnG" style="font-size:11px;" onclick="saveCinemaResult()">&#8594; Save Result</button>
+        <button class="btnG" style="font-size:12px;" onclick="saveCinemaResult()">&#8594; Save Result</button>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">⑤ SAVED VIDEO PROMPTS</div>
-        <div id="aidCinemaSavedBox"><div style="text-align:center;padding:20px 12px;color:#52525b;font-size:12px;">No saved prompts yet.</div></div>
+        <h3 class="cardT" style="margin-bottom:10px;">⑤ Saved video prompts</h3>
+        <div id="aidCinemaSavedBox"><div style="text-align:center;padding:20px 12px;color:#8f9198;font-size:12px;">No saved prompts yet.</div></div>
       </div>
     </div>
 
     <!-- IMAGE DIRECTOR (Banana Pro) -->
     <div id="aidSub-banana" class="aidSub" style="display:none;">
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">CHARACTER STATUS</div>
-        <div style="font-size:11px;color:#52525b;margin-bottom:10px;">Banana Pro's workflow is strict-order: a new character must go through Face Lock before any outfit/sheet/scene work. Existing characters skip straight to whichever mode you need.</div>
+        <h3 class="cardT" style="margin-bottom:10px;">Character status</h3>
+        <div style="font-size:12px;color:#8f9198;margin-bottom:10px;">Banana Pro's workflow is strict-order: a new character must go through Face Lock before any outfit/sheet/scene work. Existing characters skip straight to whichever mode you need.</div>
         <select class="inp" id="aidBananaCharStatus" onchange="aidBananaCollectForm();save();" style="margin-bottom:10px;">
           <option value="">— Is the character already built or new? —</option>
           <option value="existing">Existing — I have a locked reference image</option>
@@ -871,7 +918,7 @@ textarea.inp{resize:vertical;min-height:70px;}
       </div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">MODE</div>
+        <h3 class="cardT" style="margin-bottom:10px;">Mode</h3>
         <select class="inp" id="aidBananaMode" onchange="aidBananaCollectForm();save();" style="margin-bottom:6px;">
           <option value="">— Select Mode —</option>
           <option value="0">Mode 0 — Face Lock (new characters only)</option>
@@ -881,7 +928,7 @@ textarea.inp{resize:vertical;min-height:70px;}
           <option value="4">Mode 4 — GPT-2 Detail Face / Chest-Up</option>
           <option value="5">Mode 5 — Outfit Replacement (face + outfit swap)</option>
         </select>
-        <div id="aidBananaModeDesc" style="font-size:10px;color:#52525b;"></div>
+        <div id="aidBananaModeDesc" style="font-size:12px;color:#8f9198;"></div>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
@@ -896,22 +943,22 @@ textarea.inp{resize:vertical;min-height:70px;}
 
       <div class="card" style="margin-bottom:14px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-          <span class="bG">GENERATE INSTRUCTION</span>
-          <button class="btnP" onclick="genBananaInstruction()">&#9889; Generate</button>
+          <h3 class="cardT">Generate instruction</h3>
+          <button class="btnP" onclick="genBananaInstruction()">Generate</button>
         </div>
         <textarea class="inp" id="aidBananaInstructionBox" rows="10" readonly placeholder="Generate to see the instruction — copy it, paste into Claude or ChatGPT along with your reference images."></textarea>
-        <button class="btnG" id="aidBananaCpBtn" style="display:none;margin-top:8px;font-size:11px;" onclick="cpEl('aidBananaInstructionBox',this)">&#128203; Copy</button>
+        <button class="btnG" id="aidBananaCpBtn" style="display:none;margin-top:8px;font-size:12px;" onclick="cpEl('aidBananaInstructionBox',this)">Copy</button>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">PASTE AI RESULT</div>
+        <h3 class="cardT" style="margin-bottom:10px;">Paste AI result</h3>
         <textarea class="inp" id="aidBananaResultField" rows="6" placeholder="Paste the full prompt the AI generated..." style="margin-bottom:8px;"></textarea>
-        <button class="btnG" style="font-size:11px;" onclick="saveBananaResult()">&#8594; Save Result</button>
+        <button class="btnG" style="font-size:12px;" onclick="saveBananaResult()">&#8594; Save Result</button>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
-        <div class="bG" style="margin-bottom:10px;">SAVED PROMPTS</div>
-        <div id="aidBananaSavedBox"><div style="text-align:center;padding:20px 12px;color:#52525b;font-size:12px;">No saved prompts yet.</div></div>
+        <h3 class="cardT" style="margin-bottom:10px;">Saved prompts</h3>
+        <div id="aidBananaSavedBox"><div style="text-align:center;padding:20px 12px;color:#8f9198;font-size:12px;">No saved prompts yet.</div></div>
       </div>
     </div>
 
@@ -921,17 +968,17 @@ textarea.inp{resize:vertical;min-height:70px;}
   <!-- ══ FLOW CANVAS ══ -->
   <div id="sec-assets" class="panel">
     <div style="margin-bottom:16px;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#EC4899;">ASSETS</div>
-      <div style="font-size:12px;color:#52525b;">Reusable character / product / location descriptions with identity tokens &middot; link them to scenes in the Scene Editor</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:#ececef;">ASSETS</div>
+      <div style="font-size:12px;color:#8f9198;">Reusable character / product / location descriptions with identity tokens &middot; link them to scenes in the Scene Editor</div>
     </div>
     <div class="card" style="margin-bottom:14px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.05em;color:#EC4899;">ASSET LIBRARY</div>
-        <button class="btnG" style="font-size:11px;" onclick="toggleAssetForm()" id="assetFormToggleBtn">+ Add Asset</button>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.05em;color:#ececef;">ASSET LIBRARY</div>
+        <button class="btnG" style="font-size:12px;" onclick="toggleAssetForm()" id="assetFormToggleBtn">+ Add Asset</button>
       </div>
-      <div style="font-size:11px;color:#52525b;margin-bottom:10px;">Reusable character/product/location descriptions — link them to scenes in the Scene Editor to append visual context to that scene's prompt.</div>
+      <div style="font-size:12px;color:#8f9198;margin-bottom:10px;">Reusable character/product/location descriptions — link them to scenes in the Scene Editor to append visual context to that scene's prompt.</div>
 
-      <div id="assetForm" style="display:none;border-top:1px solid #2a2e2a;padding-top:12px;margin-top:4px;">
+      <div id="assetForm" style="display:none;border-top:1px solid #27292d;padding-top:12px;margin-top:4px;">
         <div style="display:flex;gap:6px;margin-bottom:10px;">
           <button class="assetTypeBtn on" data-assettype="character">Character</button>
           <button class="assetTypeBtn" data-assettype="product">Product</button>
@@ -946,12 +993,12 @@ textarea.inp{resize:vertical;min-height:70px;}
             <option value="">Import from Character...</option>
           </select>
         </div>
-        <button class="btnG" style="font-size:11px;margin-bottom:8px;" onclick="genAssetAnalyzeInstruction()">Generate Analyze Instruction</button>
-        <textarea id="assetInstructionBox" class="inp" rows="3" style="display:none;font-family:JetBrains Mono;font-size:10px;margin-bottom:8px;" readonly></textarea>
+        <button class="btnG" style="font-size:12px;margin-bottom:8px;" onclick="genAssetAnalyzeInstruction()">Generate Analyze Instruction</button>
+        <textarea id="assetInstructionBox" class="inp" rows="3" style="display:none;font-family:JetBrains Mono;font-size:12px;margin-bottom:8px;" readonly></textarea>
         <button class="cpBtn" id="assetInstructionCpBtn" style="position:static;display:none;margin-bottom:8px;" data-cpbox="assetInstructionBox">Copy Instruction</button>
         <label class="lbl">Paste AI Result (visual description)</label>
         <textarea class="inp" id="assetDescInput" rows="2" placeholder="Paste the visual description the AI generated..." style="margin-bottom:8px;"></textarea>
-        <label class="lbl">Identity Token <span style="color:#52525b;font-weight:400;">(short lock line, max ~25 words — auto-filled if the pasted result has an IDENTITY TOKEN line)</span></label>
+        <label class="lbl">Identity Token <span style="color:#8f9198;font-weight:400;">(short lock line, max ~25 words — auto-filled if the pasted result has an IDENTITY TOKEN line)</span></label>
         <textarea class="inp" id="assetTokenInput" rows="1" placeholder="e.g. 28yo Indonesian woman, shoulder-length black hair, silver hoops, cream linen blazer" style="margin-bottom:8px;"></textarea>
         <div style="display:flex;gap:8px;">
           <button class="btnP" style="font-size:12px;" onclick="saveNewAsset()">Save Asset</button>
@@ -960,7 +1007,7 @@ textarea.inp{resize:vertical;min-height:70px;}
       </div>
 
       <div id="assetList" style="margin-top:10px;"></div>
-      <div id="assetEmpty" style="text-align:center;padding:14px 12px;color:#52525b;font-size:12px;">No assets yet. Click "+ Add Asset" to create one.</div>
+      <div id="assetEmpty" style="text-align:center;padding:14px 12px;color:#8f9198;font-size:12px;">No assets yet. Click "+ Add Asset" to create one.</div>
     </div>
 
     <div style="margin-top:14px;">
@@ -970,13 +1017,13 @@ textarea.inp{resize:vertical;min-height:70px;}
 
 </div>
 
-<div style="max-width:860px;margin:0 auto;padding:20px 16px 32px;border-top:1px solid #1a1d1a;margin-top:8px;">
+<div style="max-width:860px;margin:0 auto;padding:20px 16px 32px;border-top:1px solid #18191c;margin-top:8px;">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-    <div style="font-size:10px;color:#3f3f46;font-family:'JetBrains Mono',monospace;">
-      CineAI Hub v13h &nbsp;·&nbsp; Prompt format: Kling 3.0 / Seedance 2.0 / GPT Image 2 &nbsp;·&nbsp; Last updated: Oct 2026
+    <div style="font-size:12px;color:#8f9198;font-family:'JetBrains Mono',monospace;">
+      CineAI Hub v13i &nbsp;·&nbsp; Prompt format: Kling 3.0 / Seedance 2.0 / GPT Image 2 &nbsp;·&nbsp; Last updated: Dec 2026
     </div>
-    <div style="font-size:10px;color:#3f3f46;">
-      Open source · <a href="https://github.com" style="color:#52525b;text-decoration:none;">GitHub</a> · Zero API keys required
+    <div style="font-size:12px;color:#8f9198;">
+      Open source · <a href="https://github.com" style="color:#8f9198;text-decoration:none;">GitHub</a> · Zero API keys required
     </div>
   </div>
 </div>
@@ -1281,19 +1328,22 @@ var CAPTURE_STYLE_ANIMATED=[
   {v:'comedic_timing',l:'Comedic Timing',d:'staging built around comedic beats — holds, reaction framing, exaggerated timing'}
 ];
 
+// v13i: one stroke icon set (Lucide geometry) instead of emoji used as icons.
+var ICO={story:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',scenes:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',output:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',storyboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',video:'<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',assets:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',film:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>',music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',shirt:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',spark:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>'};
+function ico(k,s){s=s||15;return '<svg class="ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[k]||'')+'</svg>';}
 var PT=[
-  {id:'brand',i:'🎯',n:'Brand',d:'Ads'},
-  {id:'personalbrand',i:'👤',n:'Personal Brand',d:'Creator'},
-  {id:'sliceoflife',i:'🌿',n:'Slice of Life',d:'Everyday'},
-  {id:'phoneshoot',i:'📱',n:'Shot on Phone',d:'UGC/Raw'},
-  {id:'shortfilm',i:'🎬',n:'Short Film',d:'Narrative'},
-  {id:'documentary',i:'📽',n:'Documentary',d:'Real'},
-  {id:'musicvideo',i:'🎵',n:'Music Video',d:'Audio/Visual'},
-  {id:'fashion',i:'👑',n:'Fashion',d:'Lookbook'},
-  {id:'travel',i:'✈',n:'Travel',d:'Places'},
-  {id:'food',i:'🍳',n:'Food',d:'Culinary'},
-  {id:'education',i:'📚',n:'Education',d:'Tutorial'},
-  {id:'experimental',i:'🎲',n:'Experimental',d:'Abstract'}
+  {id:'brand',i:'target',n:'Brand',d:'Ads'},
+  {id:'personalbrand',i:'user',n:'Personal Brand',d:'Creator'},
+  {id:'sliceoflife',i:'leaf',n:'Slice of Life',d:'Everyday'},
+  {id:'phoneshoot',i:'phone',n:'Shot on Phone',d:'UGC/Raw'},
+  {id:'shortfilm',i:'film',n:'Short Film',d:'Narrative'},
+  {id:'documentary',i:'video',n:'Documentary',d:'Real'},
+  {id:'musicvideo',i:'music',n:'Music Video',d:'Audio/Visual'},
+  {id:'fashion',i:'shirt',n:'Fashion',d:'Lookbook'},
+  {id:'travel',i:'pin',n:'Travel',d:'Places'},
+  {id:'food',i:'utensils',n:'Food',d:'Culinary'},
+  {id:'education',i:'book',n:'Education',d:'Tutorial'},
+  {id:'experimental',i:'spark',n:'Experimental',d:'Abstract'}
 ];
 
 var STYLES = {
@@ -1424,6 +1474,9 @@ function init(){
   renderChars(); renderScenes(); renderPanels(); applyForm(); applyStoryboardForm(); aidApplyForm();
   renderAssetLibrary();
   initCoreSettingDescs();
+  a11yPass();
+  if(window.MutationObserver)new MutationObserver(a11yQueue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  document.getElementById('advCore').addEventListener('change',function(){syncAdv(false);});
   // event delegation for virality copy button
   document.addEventListener('click',function(e){
     var cpel=e.target.closest('[data-cpel]');
@@ -1450,12 +1503,25 @@ function goTo(id){
   document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
   document.querySelectorAll('.navBtn').forEach(function(b){b.classList.remove('on');});
   document.getElementById('sec-'+id).classList.add('on');
-  var nb=document.querySelector('.navBtn[data-nav="'+id+'"]');if(nb)nb.classList.add('on');
+  var nb=document.querySelector('.navBtn[data-nav="'+id+'"]');if(nb){nb.classList.add('on');if(nb.scrollIntoView)nb.scrollIntoView({block:'nearest',inline:'nearest'});}
   if(id==='output')genAll();
   if(id==='aidirector'){populateCinemaSceneDropdown();populateBananaCharDropdown();renderCinemaAssetWarning();}
   if(id==='assets')renderAssetLibrary();
   window.scrollTo(0,0);
 }
+(function(){
+  var more=document.getElementById('hdrMore'),acts=document.getElementById('hdrActions');
+  function setOpen(o){acts.classList.toggle('open',o);more.setAttribute('aria-expanded',o?'true':'false');}
+  more.addEventListener('click',function(e){e.stopPropagation();setOpen(!acts.classList.contains('open'));});
+  acts.addEventListener('click',function(e){if(e.target.closest('button'))setOpen(false);});
+  document.addEventListener('click',function(e){if(!acts.contains(e.target))setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&acts.classList.contains('open')){setOpen(false);more.focus();}});
+})();
+(function(){
+  var nav=document.getElementById('nav');
+  function edge(){nav.classList.toggle('atEnd',nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-2);}
+  nav.addEventListener('scroll',edge);window.addEventListener('resize',edge);setTimeout(edge,0);
+})();
 document.getElementById('nav').addEventListener('click',function(e){
   var btn=e.target.closest('.navBtn');if(btn)goTo(btn.getAttribute('data-nav'));
 });
@@ -1463,7 +1529,56 @@ document.getElementById('nav').addEventListener('click',function(e){
 function togOpt(id){
   var b=document.getElementById(id+'Body'),c=document.getElementById(id+'Chev');
   b.classList.toggle('op');c.style.transform=b.classList.contains('op')?'rotate(180deg)':'';
+  var hd=document.querySelector('[onclick="togOpt(\''+id+'\')"]');if(hd)hd.setAttribute('aria-expanded',b.classList.contains('op')?'true':'false');
 }
+
+// ═══ A11Y (v13i) ═══
+// One pass over the DOM, re-run whenever the app re-renders: ties every .lbl to the control that follows it,
+// names controls that only have a placeholder, and makes the div-based cards/chips/headers keyboard-operable.
+var a11ySeq=0,a11yQueued=false;
+function a11yNextControl(lab){
+  var el=lab.nextElementSibling;
+  while(el){
+    if(el.tagName==='LABEL'&&el.classList.contains('lbl'))return null;
+    if(/^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName))return el;
+    var inner=el.querySelector&&el.querySelector('select,input:not([type=hidden]),textarea');
+    var innerLab=el.querySelector&&el.querySelector('label.lbl');
+    if(inner&&!innerLab)return inner;
+    if(innerLab)return null;
+    el=el.nextElementSibling;
+  }
+  return null;
+}
+function a11yPass(){
+  a11yQueued=false;
+  [].forEach.call(document.querySelectorAll('label.lbl:not([for])'),function(lab){
+    if(lab.querySelector('input,select,textarea'))return;
+    var ctl=a11yNextControl(lab);if(!ctl||ctl.type==='file')return;
+    if(!ctl.id)ctl.id='a11y-f'+(++a11ySeq);
+    lab.htmlFor=ctl.id;
+  });
+  [].forEach.call(document.querySelectorAll('select,input,textarea'),function(c){
+    if(c.type==='hidden'||c.type==='file'||c.getAttribute('aria-label'))return;
+    if(c.labels&&c.labels.length)return;
+    var nm=c.placeholder||(c.options&&c.options[0]&&c.options[0].text)||c.getAttribute('data-scf')||'';
+    if(!nm&&c.tagName==='TEXTAREA')nm='Generated prompt';
+    if(nm)c.setAttribute('aria-label',nm.replace(/\.\.\.$|\u2026$/,''));
+  });
+  [].forEach.call(document.querySelectorAll('.ptCard,div.chip,.optHdr,[data-togsc]:not(button)'),function(e){
+    if(!e.hasAttribute('tabindex'))e.setAttribute('tabindex','0');
+    if(e.classList.contains('chip')){e.setAttribute('role','checkbox');e.setAttribute('aria-checked',e.classList.contains('on')?'true':'false');}
+    else if(e.classList.contains('ptCard')){e.setAttribute('role','radio');e.setAttribute('aria-checked',e.classList.contains('on')?'true':'false');}
+    else{e.setAttribute('role','button');}
+    if(e.classList.contains('optHdr')&&!e.hasAttribute('aria-expanded'))e.setAttribute('aria-expanded','false');
+  });
+  var pg=document.getElementById('ptGrid');if(pg){pg.setAttribute('role','radiogroup');pg.setAttribute('aria-label','Project type');}
+}
+function a11yQueue(){if(!a11yQueued){a11yQueued=true;setTimeout(a11yPass,0);}}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var t=e.target;if(!t||!t.matches||!t.matches('.ptCard,div.chip,.optHdr,[data-togsc]:not(button)'))return;
+  e.preventDefault();t.click();
+});
 
 // ═══ MODE ═══
 function setMode(mode,btn){
@@ -1523,7 +1638,7 @@ function save(){
   try{localStorage.setItem('cah8',JSON.stringify(S));}catch(e){ok=false;}
   var d=document.getElementById('savedDot');
   if(d){
-    if(ok){d.style.color='#4ade80';d.title='';setTimeout(function(){d.style.color='#3a3e3a';},1500);}
+    if(ok){d.style.color='#4ade80';d.title='';setTimeout(function(){d.style.color='#8f9198';},1500);}
     else{d.style.color='#f87171';d.title='SAVE FAILED \u2014 browser storage is full or blocked.';}
   }
   if(!ok&&!saveFailWarned){
@@ -1688,14 +1803,14 @@ function renderCinemaSceneSummary(){
   var sc=id?S.scenes.find(function(s){return String(s.id)===String(id);}):null;
   if(!sc){box.innerHTML='';return;}
   var bits=[];
-  if(sc.location)bits.push('<span style="font-size:10px;color:#60a5fa;background:#3b82f611;border:1px solid #3b82f622;border-radius:4px;padding:2px 8px;">&#128205; '+sc.location+'</span>');
-  if(sc.time)bits.push('<span style="font-size:10px;color:#52525b;">'+sc.time+'</span>');
-  if(sc.mood)bits.push('<span style="font-size:10px;color:#a78bfa;background:#7c3aed11;border:1px solid #7c3aed22;border-radius:4px;padding:2px 8px;">'+sc.mood+'</span>');
-  if(sc.shotType)bits.push('<span style="font-size:10px;color:#34d399;background:#10b98111;border:1px solid #10b98122;border-radius:4px;padding:2px 8px;">&#127909; '+sc.shotType+'</span>');
-  if(sc.movement)bits.push('<span style="font-size:10px;color:#a3e635;background:#84CC1611;border:1px solid #84CC1622;border-radius:4px;padding:2px 8px;">&#8635; '+sc.movement+'</span>');
+  if(sc.location)bits.push('<span style="font-size:12px;color:#b4b6bc;background:#ffffff08;border:1px solid #ffffff0d;border-radius:4px;padding:2px 8px;">&#128205; '+sc.location+'</span>');
+  if(sc.time)bits.push('<span style="font-size:12px;color:#8f9198;">'+sc.time+'</span>');
+  if(sc.mood)bits.push('<span style="font-size:12px;color:#b4b6bc;background:#ffffff08;border:1px solid #ffffff0d;border-radius:4px;padding:2px 8px;">'+sc.mood+'</span>');
+  if(sc.shotType)bits.push('<span style="font-size:12px;color:#b4b6bc;background:#ffffff08;border:1px solid #34363b22;border-radius:4px;padding:2px 8px;">&#127909; '+sc.shotType+'</span>');
+  if(sc.movement)bits.push('<span style="font-size:12px;color:#a3e635;background:#84CC1611;border:1px solid #84CC1622;border-radius:4px;padding:2px 8px;">&#8635; '+sc.movement+'</span>');
   box.innerHTML='<div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">'+bits.join('')+'</div>'+
-    (sc.script?'<div style="font-size:11px;color:#a1a1aa;margin-top:8px;">'+sc.script+'</div>':'')+
-    (sc.movementNotes&&sc.movementNotes.trim()?'<div style="font-size:10px;color:#71717a;margin-top:4px;font-style:italic;">&#8635; '+sc.movementNotes.trim()+'</div>':'');
+    (sc.script?'<div style="font-size:12px;color:#a1a1aa;margin-top:8px;">'+sc.script+'</div>':'')+
+    (sc.movementNotes&&sc.movementNotes.trim()?'<div style="font-size:12px;color:#b4b6bc;margin-top:4px;font-style:italic;">&#8635; '+sc.movementNotes.trim()+'</div>':'');
 }
 
 function aidApplyForm(){
@@ -1734,7 +1849,7 @@ function renderCinemaAssetWarning(){
   var hasAssets=S.aiDirector.banana.savedPrompts.length>0;
   if(hasAssets){box.innerHTML='';return;}
   box.innerHTML='<div class="card" style="margin-bottom:14px;border-color:#f59e0b44;background:#f59e0b0a;">'+
-    '<div style="font-size:11px;color:#a3e635;">&#9888; No saved assets in Image Director yet. Cinema Worldbuilder writes a <b>video</b> prompt that assumes you already have a character/scene reference <b>image</b> — build that in Image Director first, then come back here.</div>'+
+    '<div style="font-size:12px;color:#a3e635;">&#9888; No saved assets in Image Director yet. Cinema Worldbuilder writes a <b>video</b> prompt that assumes you already have a character/scene reference <b>image</b> — build that in Image Director first, then come back here.</div>'+
   '</div>';
 }
 
@@ -1954,18 +2069,18 @@ function removeCinemaSavedPrompt(id){
 function renderCinemaSavedPrompts(){
   var box=document.getElementById('aidCinemaSavedBox');if(!box)return;
   var list=S.aiDirector.cinema.savedPrompts.slice().sort(function(a,b){return b.createdAt-a.createdAt;});
-  if(!list.length){box.innerHTML='<div style="text-align:center;padding:20px 12px;color:#52525b;font-size:12px;">No saved prompts yet.</div>';return;}
+  if(!list.length){box.innerHTML='<div style="text-align:center;padding:20px 12px;color:#8f9198;font-size:12px;">No saved prompts yet.</div>';return;}
   box.innerHTML=list.map(function(p){
     var meta=[p.sceneTitle,p.cinemaModeLabel,p.runtime].filter(Boolean).join(' · ');
     var fullId='cfull_'+p.id.toString().replace('.','');
     return '<div class="card" style="margin-bottom:10px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">'+
-        '<span style="font-size:11px;color:#a1a1aa;">'+(meta||'Standalone')+'</span>'+
-        '<button class="btnG" style="font-size:10px;padding:3px 8px;" onclick="removeCinemaSavedPrompt('+p.id+')">&#10005; Remove</button>'+
+        '<span style="font-size:12px;color:#a1a1aa;">'+(meta||'Standalone')+'</span>'+
+        '<button class="btnG" style="font-size:12px;padding:3px 8px;" onclick="removeCinemaSavedPrompt('+p.id+')">&#10005; Remove</button>'+
       '</div>'+
-      '<div style="font-size:10px;color:#52525b;margin-bottom:8px;">&#127909; This is a VIDEO prompt — paste the full text below into Seedance/Higgsfield.</div>'+
-      '<textarea class="inp" id="'+fullId+'" rows="6" readonly style="font-size:11px;">'+p.result.replace(/</g,'&lt;')+'</textarea>'+
-      '<button class="btnP" style="width:100%;margin-top:8px;font-size:11px;" onclick="cpEl(\''+fullId+'\',this)">&#128203; Copy Full Prompt</button>'+
+      '<div style="font-size:12px;color:#8f9198;margin-bottom:8px;">&#127909; This is a VIDEO prompt — paste the full text below into Seedance/Higgsfield.</div>'+
+      '<textarea class="inp" id="'+fullId+'" rows="6" readonly style="font-size:12px;">'+p.result.replace(/</g,'&lt;')+'</textarea>'+
+      '<button class="btnP" style="width:100%;margin-top:8px;font-size:12px;" onclick="cpEl(\''+fullId+'\',this)">Copy Full Prompt</button>'+
     '</div>';
   }).join('');
 }
@@ -1992,7 +2107,7 @@ function renderBananaCharWarning(){
   var box=document.getElementById('aidBananaCharWarning');if(!box)return;
   var b=S.aiDirector.banana;
   if(b.mode&&b.mode!=='0'&&b.characterStatus==='new'){
-    box.innerHTML='<div style="font-size:11px;color:#fbbf24;margin-top:6px;">&#9888; Banana Pro requires Mode 0 (Face Lock) to run first for a new character before this mode. Run Mode 0, lock the reference image, then come back to this mode.</div>';
+    box.innerHTML='<div style="font-size:12px;color:#fbbf24;margin-top:6px;">&#9888; Banana Pro requires Mode 0 (Face Lock) to run first for a new character before this mode. Run Mode 0, lock the reference image, then come back to this mode.</div>';
   } else {
     box.innerHTML='';
   }
@@ -2296,15 +2411,15 @@ function removeBananaSavedPrompt(id){
 function renderBananaSavedPrompts(){
   var box=document.getElementById('aidBananaSavedBox');if(!box)return;
   var list=S.aiDirector.banana.savedPrompts.slice().sort(function(a,b){return b.createdAt-a.createdAt;});
-  if(!list.length){box.innerHTML='<div style="text-align:center;padding:20px 12px;color:#52525b;font-size:12px;">No saved prompts yet.</div>';return;}
+  if(!list.length){box.innerHTML='<div style="text-align:center;padding:20px 12px;color:#8f9198;font-size:12px;">No saved prompts yet.</div>';return;}
   box.innerHTML=list.map(function(p){
     var meta=[p.modeLabel,p.charName].filter(Boolean).join(' · ');
     return '<div class="card" style="margin-bottom:8px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">'+
-        '<span style="font-size:11px;color:#a1a1aa;">'+(meta||'Standalone')+'</span>'+
-        '<button class="btnG" style="font-size:10px;padding:3px 8px;" onclick="removeBananaSavedPrompt('+p.id+')">&#10005; Remove</button>'+
+        '<span style="font-size:12px;color:#a1a1aa;">'+(meta||'Standalone')+'</span>'+
+        '<button class="btnG" style="font-size:12px;padding:3px 8px;" onclick="removeBananaSavedPrompt('+p.id+')">&#10005; Remove</button>'+
       '</div>'+
-      '<textarea class="inp" rows="5" readonly style="font-size:11px;">'+p.result.replace(/</g,'&lt;')+'</textarea>'+
+      '<textarea class="inp" rows="5" readonly style="font-size:12px;">'+p.result.replace(/</g,'&lt;')+'</textarea>'+
     '</div>';
   }).join('');
 }
@@ -2416,9 +2531,9 @@ function renderPT(){
   var h='';
   PT.forEach(function(pt){
     h+='<div class="ptCard'+(S.proj.type===pt.id?' on':'')+'" data-pid="'+pt.id+'">';
-    h+='<div style="font-size:18px;margin-bottom:4px;">'+pt.i+'</div>';
-    h+='<div style="font-size:11px;font-weight:600;color:#e4e4e7;">'+pt.n+'</div>';
-    h+='<div style="font-size:10px;color:#52525b;margin-top:2px;">'+pt.d+'</div></div>';
+    h+='<div style="margin-bottom:6px;display:flex;justify-content:center;">'+ico(pt.i,20)+'</div>';
+    h+='<div style="font-size:12px;font-weight:600;color:#e4e4e7;">'+pt.n+'</div>';
+    h+='<div style="font-size:12px;color:#8f9198;margin-top:2px;">'+pt.d+'</div></div>';
   });
   g.innerHTML=h;
   g.querySelectorAll('[data-pid]').forEach(function(el){
@@ -2428,7 +2543,17 @@ function renderPT(){
 function selPT(id,silent){
   document.querySelectorAll('.ptCard').forEach(function(c){c.classList.remove('on');});
   var c=document.querySelector('[data-pid="'+id+'"]');if(c)c.classList.add('on');
-  S.proj.type=id;if(!silent)save();
+  S.proj.type=id;
+  // v13i: picking the Music Video type fills an empty Genre so the MV panel appears without a second hunt.
+  if(!silent&&id==='musicvideo'){var g=document.getElementById('genre');if(g&&!g.value){g.value='Music Video';updateGenreDesc();}}
+  if(!silent)save();
+}
+// v13i: Advanced settings fold — summary shows how many are set; opens itself when any is set.
+function syncAdv(open){
+  var ids=['emotionalCore','intent','texFinish','promptFormat'],n=0;
+  ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.value)n++;});
+  var c=document.getElementById('advCount');if(c)c.textContent=n?(n+' of 4 set'):'Emotional core, intent, texture, prompt format';
+  var d=document.getElementById('advCore');if(d&&open&&n)d.open=true;
 }
 
 // ═══ VIRALITY — 2-STEP STATIC FRAMEWORK ═══
@@ -2520,9 +2645,9 @@ function renderChars(){
     h+='<input class="inp" style="flex:1;padding:6px 10px;" value="'+ch.name.replace(/"/g,'&quot;')+'" placeholder="Character name..." data-chf="name" data-chid="'+ch.id+'"/>';
     h+='<button class="btnD" data-rmch="'+ch.id+'">&#10005;</button></div>';
     h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">';
-    h+='<button class="btnG" style="font-size:11px;" data-genap="'+ch.id+'">Generate Analyze Prompt</button>';
+    h+='<button class="btnG" style="font-size:12px;" data-genap="'+ch.id+'">Generate Analyze Prompt</button>';
     h+='<button class="cpBtn" id="apCpBtn'+ch.id+'" style="position:static;display:none;" data-cpbox="apBox'+ch.id+'">Copy Prompt</button></div>';
-    h+='<textarea id="apBox'+ch.id+'" class="inp" rows="2" style="display:none;font-family:JetBrains Mono;font-size:10px;margin-bottom:8px;" readonly></textarea>';
+    h+='<textarea id="apBox'+ch.id+'" class="inp" rows="2" style="display:none;font-family:JetBrains Mono;font-size:12px;margin-bottom:8px;" readonly></textarea>';
     h+='<label class="lbl">'+(isAnim?'Character Design Description':'Character Description (paste AI response)')+'</label>';
     h+='<textarea class="inp" rows="3" placeholder="'+(isAnim?'e.g. Spiky dark blue hair, large amber eyes...':'e.g. Young Southeast Asian woman, mid 20s...')+'" data-chf="description" data-chid="'+ch.id+'">'+ch.description+'</textarea>';
     h+='</div>';
@@ -2793,7 +2918,7 @@ function renderMVPanel(){
       +'<button class="btnG" type="button" data-mv-del="'+i+'" style="padding:4px 8px;">&#10005;</button>'
       +'</div>';
   }).join('');
-  secBox.innerHTML=rows||'<div style="font-size:10px;color:#52525b;">No sections yet &mdash; pick a template or add manually.</div>';
+  secBox.innerHTML=rows||'<div style="font-size:12px;color:#8f9198;">No sections yet &mdash; pick a template or add manually.</div>';
   if(!mvUIBound){
     mvUIBound=true;
     var mp=document.getElementById('mvPanel');
@@ -2852,6 +2977,7 @@ function updateEmotionalCoreDesc(){
 }
 function initCoreSettingDescs(){
   updateGenreDesc();updateMoodDesc();updateEmotionalCoreDesc();updateIntentDesc();
+  syncAdv(true);
 }
 function genSceneTechPrompt(){
   collectForm();
@@ -2936,10 +3062,21 @@ function genSceneTechPrompt(){
     // Recognized style carries a canonical camera package — the AI DP should treat it as
     // the default rig; the user can still override any dropdown manually after Apply.
     var rsRig=resolveStyle();
-    var rigNote=rsRig&&rsRig.rig?('STYLE RIG — canonical equipment for the recognized visual style. Use these as your DEFAULT choices unless a specific scene strongly demands otherwise:\n'
-      +'- PROJECT_CAMERA_BODY: '+rsRig.rig.cam+'\n'
+    // v13i: style rigs use legacy names (ARRI Alexa Mini LF, "Prime", "Anamorphic") that are not
+    // in the option lists below — the AI was told "pick from this list" and "default to this"
+    // at once. Translate the default to the gear the prompt actually writes (higgsRig), so the
+    // default is always one of the listed options.
+    var rigDef=null;
+    if(rsRig&&rsRig.rig){
+      var rr=rsRig.rig;
+      var hr0=higgsRig({cameraBody:rr.cam,lensType:rr.lens,focalLength:rr.focal,aperture:rr.aperture,visualLook:rr.look});
+      var devCam=DD_REAL.cameraBody.indexOf(rr.cam)>-1&&!HIGGS_CAM[rr.cam];
+      rigDef={cam:devCam?rr.cam:hr0.cam,lens:devCam?'':hr0.lens};
+    }
+    var rigNote=rigDef?('STYLE RIG — canonical equipment for the recognized visual style. Use these as your DEFAULT choices unless a specific scene strongly demands otherwise:\n'
+      +'- PROJECT_CAMERA_BODY: '+rigDef.cam+'\n'
       +'- PROJECT_VISUAL_LOOK: '+rsRig.rig.look.split('—')[0].trim()+'\n'
-      +'- Scene baseline: LENS_TYPE '+rsRig.rig.lens.split('—')[0].trim()+', FOCAL_LENGTH '+rsRig.rig.focal.split('—')[0].trim()+', APERTURE '+rsRig.rig.aperture.split('—')[0].trim()+'\n\n'):'';
+      +'- Scene baseline: '+(rigDef.lens?'LENS_TYPE '+rigDef.lens+', ':'')+'FOCAL_LENGTH '+rsRig.rig.focal.split('—')[0].trim()+', APERTURE '+rsRig.rig.aperture.split('—')[0].trim()+'\n\n'):'';
     var fmt2='OUTPUT FORMAT — CRITICAL:\nFirst line:\nPROJECT_CAMERA_BODY: [choice] | PROJECT_VISUAL_LOOK: [choice]\n\n'
       +'Then one line per scene:\nSCENE_[nn] | SHOT_TYPE: [value] | MOVEMENT: [value] | MOVEMENT_NOTES: [short value or NONE] | LENS_TYPE: [value] | FOCAL_LENGTH: [value] | APERTURE: [value] | LIGHTING: [1-2 values comma-separated] | LIGHT_QUALITY: [1-2 values comma-separated]\n\n'
       +'STRICT: NEVER use | inside field values. No markdown, no preamble. Generate exactly '+emptyScenes.length+' scene lines, SCENE_01 through SCENE_'+String(emptyScenes.length).padStart(2,'0')+'.';
@@ -3099,6 +3236,15 @@ function mkDD(scId,field,opts,ph){
   return h+'</select>';
 }
 
+// v13i: shot type as a single-choice chip row (role=radio) — the shot is the core choice, so all options stay visible.
+function shotPick(scId,opts,val){
+  var h='<div class="shotChips" role="radiogroup" aria-label="Type of shot">';
+  opts.forEach(function(o){
+    var on=o===val;
+    h+='<button type="button" class="chip'+(on?' on':'')+'" role="radio" aria-checked="'+(on?'true':'false')+'" data-shotpick="'+scId+'" data-val="'+o.replace(/"/g,'&quot;')+'"'+(SHOT_COMPOSITION[o]?' title="'+String(SHOT_COMPOSITION[o]).replace(/"/g,'&quot;')+'"':'')+'>'+o+'</button>';
+  });
+  return h+'</div>';
+}
 function rChips(scId,field){
   var sc=S.scenes.find(function(s){return s.id===scId;});if(!sc)return'';
   var opts=CHIP[field]||[],vals=sc[field]||[];
@@ -3212,11 +3358,11 @@ function renderAssetLibrary(){
       '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'+
         '<span class="assetTypeBadge '+a.type+'">'+a.type+'</span>'+
         '<span style="font-size:12px;color:#e4e4e7;flex:1;font-weight:500;">'+escapeHtml(a.name||'Untitled')+'</span>'+
-        (linkCount?'<span style="font-size:9px;color:#52525b;">&#128279; '+linkCount+' scene'+(linkCount>1?'s':'')+'</span>':'')+
-        '<button class="btnD" style="font-size:10px;padding:3px 8px;" data-rmasset="'+a.id+'">&times;</button>'+
+        (linkCount?'<span style="font-size:11px;color:#8f9198;">&#128279; '+linkCount+' scene'+(linkCount>1?'s':'')+'</span>':'')+
+        '<button class="btnD" style="font-size:12px;padding:3px 8px;" data-rmasset="'+a.id+'">&times;</button>'+
       '</div>'+
-      '<div style="font-size:11px;color:#a1a1aa;line-height:1.5;">'+(a.description?escapeHtml(a.description):'<span style="color:#52525b;font-style:italic;">No description yet.</span>')+'</div>'+
-      (a.identityToken?'<div style="font-size:10px;color:#84cc16;line-height:1.4;margin-top:4px;font-family:JetBrains Mono;">&#128274; '+escapeHtml(a.identityToken)+'</div>':'')+
+      '<div style="font-size:12px;color:#a1a1aa;line-height:1.5;">'+(a.description?escapeHtml(a.description):'<span style="color:#8f9198;font-style:italic;">No description yet.</span>')+'</div>'+
+      (a.identityToken?'<div style="font-size:12px;color:#84cc16;line-height:1.4;margin-top:4px;font-family:JetBrains Mono;">&#128274; '+escapeHtml(a.identityToken)+'</div>':'')+
     '</div>';
   });
   list.innerHTML=h;
@@ -3243,18 +3389,18 @@ function renderScenes(){
   S.scenes.forEach(function(sc,idx){
     h+='<div class="scCard" id="sc_'+sc.id+'">';
     // Header
-    h+='<div style="background:#141714;padding:9px 12px;border-bottom:1px solid #2a2e2a;">';
+    h+='<div style="background:#131416;padding:9px 12px;border-bottom:1px solid #27292d;">';
     h+='<div style="display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;">';
     h+='<div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">';
-    h+='<div style="width:22px;height:22px;background:linear-gradient(135deg,#84CC16,#65a30d);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Bebas Neue;font-size:13px;color:#0a0f0a;flex-shrink:0;">S'+(idx+1)+'</div>';
+    h+='<div style="width:22px;height:22px;background:#84CC16;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Bebas Neue;font-size:13px;color:#0b0d08;flex-shrink:0;">S'+(idx+1)+'</div>';
     h+='<input class="inp" style="width:150px;padding:4px 8px;font-size:12px;" value="'+sc.title.replace(/"/g,'&quot;')+'" placeholder="Scene title..." data-scid="'+sc.id+'" data-scf="title"/>';
-    if(sc.beat)h+='<span class="bB" style="font-size:9px;">'+sc.beat+'</span>';
-    h+='<label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;color:#71717a;white-space:nowrap;">';
+    if(sc.beat)h+='<span class="bB" style="font-size:11px;">'+sc.beat+'</span>';
+    h+='<label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;color:#b4b6bc;white-space:nowrap;">';
     h+='<input type="checkbox" '+(sc.brollOnly?'checked':'')+' data-scid="'+sc.id+'" data-scf="brollOnly" style="accent-color:#84CC16;"/> B-roll only</label>';
     h+='</div>';
     h+='<div style="display:flex;gap:4px;">';
-    h+='<button class="btnG" style="padding:3px 8px;font-size:11px;" data-togsc="'+sc.id+'">'+(sc.collapsed?'&#9660;':'&#9650;')+'</button>';
-    h+='<button class="btnD" style="padding:3px 8px;" data-rmsc="'+sc.id+'">&#10005;</button>';
+    h+='<button class="btnG" style="padding:3px 8px;font-size:12px;" data-togsc="'+sc.id+'">'+(sc.collapsed?'&#9660;':'&#9650;')+'</button>';
+    h+='<button class="btnD" style="padding:3px 8px;" data-rmsc="'+sc.id+'" aria-label="Delete scene" title="Delete scene">&#10005;</button>';
     h+='</div></div></div>';
 
     if(!sc.collapsed){
@@ -3262,9 +3408,9 @@ function renderScenes(){
       // Location/time/mood badges
       if(sc.location||sc.time||sc.mood){
         h+='<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">';
-        if(sc.location)h+='<span style="font-size:10px;color:#60a5fa;background:#3b82f611;border:1px solid #3b82f622;border-radius:4px;padding:2px 8px;">&#128205; '+sc.location+'</span>';
-        if(sc.time)h+='<span style="font-size:10px;color:#60a5fa;background:#3b82f611;border:1px solid #3b82f622;border-radius:4px;padding:2px 8px;">&#9716; '+sc.time+'</span>';
-        if(sc.mood)h+='<span style="font-size:10px;color:#a78bfa;background:#7c3aed11;border:1px solid #7c3aed22;border-radius:4px;padding:2px 8px;">'+sc.mood+'</span>';
+        if(sc.location)h+='<span style="font-size:12px;color:#b4b6bc;background:#ffffff08;border:1px solid #ffffff0d;border-radius:4px;padding:2px 8px;">&#128205; '+sc.location+'</span>';
+        if(sc.time)h+='<span style="font-size:12px;color:#b4b6bc;background:#ffffff08;border:1px solid #ffffff0d;border-radius:4px;padding:2px 8px;">&#9716; '+sc.time+'</span>';
+        if(sc.mood)h+='<span style="font-size:12px;color:#b4b6bc;background:#ffffff08;border:1px solid #ffffff0d;border-radius:4px;padding:2px 8px;">'+sc.mood+'</span>';
         h+='</div>';
       }
 
@@ -3272,17 +3418,17 @@ function renderScenes(){
       if((S.assets||[]).length){
         var scLinks=(S.assetLinks||[]).filter(function(l){return l.sceneId===sc.id;});
         h+='<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">';
-        h+='<span style="font-size:10px;color:#f472b6;flex-shrink:0;">&#127917; Assets:</span>';
+        h+='<span style="font-size:12px;color:#8f9198;flex-shrink:0;">&#127917; Assets:</span>';
         scLinks.forEach(function(l){
           var a=(S.assets||[]).find(function(x){return x.id===l.assetId;});
           if(!a)return;
-          h+='<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#f472b6;background:#EC489911;border:1px solid #EC489933;border-radius:12px;padding:2px 4px 2px 8px;">'+escapeHtml(a.name||'Untitled');
-          h+='<button data-editlink="'+l.id+'" title="'+(l.instruction?'Edit note: '+escapeHtml(l.instruction).replace(/"/g,'&quot;'):'Add a note about how this asset appears in this scene')+'" style="background:none;border:none;color:'+(l.instruction?'#f472b6':'#71717a')+';cursor:pointer;font-size:10px;padding:0 2px;">&#9998;</button>';
-          h+='<button data-unlink="'+l.id+'" title="Unlink from this scene" style="background:none;border:none;color:#71717a;cursor:pointer;font-size:11px;padding:0 2px;">&times;</button></span>';
+          h+='<span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#8f9198;background:#84CC1611;border:1px solid #84CC1633;border-radius:12px;padding:2px 4px 2px 8px;">'+escapeHtml(a.name||'Untitled');
+          h+='<button data-editlink="'+l.id+'" title="'+(l.instruction?'Edit note: '+escapeHtml(l.instruction).replace(/"/g,'&quot;'):'Add a note about how this asset appears in this scene')+'" style="background:none;border:none;color:'+(l.instruction?'#f472b6':'#5b5e65')+';cursor:pointer;font-size:12px;padding:0 2px;">&#9998;</button>';
+          h+='<button data-unlink="'+l.id+'" title="Unlink from this scene" style="background:none;border:none;color:#b4b6bc;cursor:pointer;font-size:12px;padding:0 2px;">&times;</button></span>';
         });
         var unlinked=(S.assets||[]).filter(function(a){return !scLinks.some(function(l){return l.assetId===a.id;});});
         if(unlinked.length){
-          h+='<select data-linkasset="'+sc.id+'" class="inp" style="width:auto;font-size:10px;padding:2px 6px;background:transparent;border-style:dashed;color:#71717a;">';
+          h+='<select data-linkasset="'+sc.id+'" class="inp" style="width:auto;font-size:12px;padding:2px 6px;background:transparent;border-style:dashed;color:#b4b6bc;">';
           h+='<option value="">+ Link asset&hellip;</option>';
           unlinked.forEach(function(a){h+='<option value="'+a.id+'">'+escapeHtml(a.name||'Untitled')+' ('+a.type+')</option>';});
           h+='</select>';
@@ -3293,8 +3439,8 @@ function renderScenes(){
       // Script + Dialog
       h+='<div class="g2" style="margin-bottom:10px;">';
       h+='<div><label class="lbl">Action / Script</label><textarea class="inp" rows="3" placeholder="Visual action..." data-scid="'+sc.id+'" data-scf="script">'+sc.script+'</textarea></div>';
-      var dlgLabel='<label class="lbl">Dialog / Voice Over <span style="color:#52525b;font-size:9px;">VO = story context only, not injected into video prompt</span></label>';
-      var dlgToggle='<button style="background:none;border:1px solid #3f3f46;border-radius:4px;color:#71717a;font-size:10px;padding:2px 8px;cursor:pointer;margin-bottom:6px;font-family:DM Sans,sans-serif;" data-scid="'+sc.id+'" data-toggledlg="1">'+(sc.showDialog?'&#9660; Hide':'&#43; Show Dialog/VO')+'</button>';
+      var dlgLabel='<label class="lbl">Dialog / Voice Over <span style="color:#8f9198;font-size:11px;">VO = story context only, not injected into video prompt</span></label>';
+      var dlgToggle='<button style="background:none;border:1px solid #3a3d43;border-radius:4px;color:#b4b6bc;font-size:12px;padding:2px 8px;cursor:pointer;margin-bottom:6px;font-family:DM Sans,sans-serif;" data-scid="'+sc.id+'" data-toggledlg="1">'+(sc.showDialog?'&#9660; Hide':'&#43; Show Dialog/VO')+'</button>';
       var dlgField=sc.showDialog?'<textarea class="inp" rows="2" placeholder="Exact spoken dialogue..." data-scid="'+sc.id+'" data-scf="dialog">'+sc.dialog+'</textarea>':'';
       h+='<div>'+dlgLabel+dlgToggle+dlgField+'</div>';
       h+='</div>';
@@ -3305,17 +3451,17 @@ function renderScenes(){
         // Animated mode — Shot Type + Movement (same as realistic, always needed)
         h+='<div class="g2" style="margin-bottom:10px;">';
         h+='<div>';
-        h+='<label class="lbl">Type of Shot <span style="color:#a78bfa;font-size:9px;">determines composition</span></label>';
-        h+=mkDD(sc.id,'shotType',shotOpts,'Select shot type...');
+        h+='<label class="lbl">Type of Shot <span style="color:#b4b6bc;font-size:11px;">determines composition</span></label>';
+        h+=shotPick(sc.id,shotOpts,sc.shotType);
         if(sc.shotType&&SHOT_COMPOSITION[sc.shotType]){
-          h+='<div style="margin-top:5px;padding:5px 8px;background:#141714;border:1px solid #7c3aed22;border-radius:5px;font-size:10px;color:#71717a;font-style:italic;line-height:1.4;">'+SHOT_COMPOSITION[sc.shotType]+'</div>';
+          h+='<div style="margin-top:5px;padding:5px 8px;background:#131416;border:1px solid #ffffff0d;border-radius:5px;font-size:12px;color:#b4b6bc;font-style:italic;line-height:1.4;">'+SHOT_COMPOSITION[sc.shotType]+'</div>';
         }
-        h+='<input class="inp" style="margin-top:6px;font-size:11px;" placeholder="Shot notes (e.g. subject left-aligned, negative space right...)" data-scid="'+sc.id+'" data-scf="shotNotes" value="'+(sc.shotNotes||'').replace(/"/g,'&quot;')+'"/>';
+        h+='<input class="inp" style="margin-top:6px;font-size:12px;" placeholder="Shot notes (e.g. subject left-aligned, negative space right...)" data-scid="'+sc.id+'" data-scf="shotNotes" value="'+(sc.shotNotes||'').replace(/"/g,'&quot;')+'"/>';
         h+='</div>';
         h+='<div>';
-        h+='<label class="lbl">Camera Movement <span style="color:#52525b;font-size:9px;">Kling / Seedance only</span></label>';
+        h+='<label class="lbl">Camera Movement <span style="color:#8f9198;font-size:11px;">Kling / Seedance only</span></label>';
         h+=mkDD(sc.id,'movement',movOpts,'Select movement...');
-        h+='<input class="inp" style="margin-top:6px;font-size:11px;" placeholder="Movement notes (e.g. slow push in, arc right...)" data-scid="'+sc.id+'" data-scf="movementNotes" value="'+(sc.movementNotes||'').replace(/"/g,'&quot;')+'"/>';
+        h+='<input class="inp" style="margin-top:6px;font-size:12px;" placeholder="Movement notes (e.g. slow push in, arc right...)" data-scid="'+sc.id+'" data-scf="movementNotes" value="'+(sc.movementNotes||'').replace(/"/g,'&quot;')+'"/>';
         h+='</div>';
         h+='</div>';
 
@@ -3323,8 +3469,8 @@ function renderScenes(){
 
         // Animated-specific fields
         h+='<div class="g2" style="margin-bottom:10px;">';
-        h+='<div><label class="lbl">Art Style <span style="font-size:9px;color:#52525b;">(</span><button style="font-size:9px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="artStyle" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:9px;color:#52525b;">)</span></label>'+mkDD(sc.id,'artStyle',DD_ANIM.artStyle,'Art style...')+'</div>';
-        h+='<div><label class="lbl">Color Palette <span style="font-size:9px;color:#52525b;">(</span><button style="font-size:9px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="colorPaletteMood" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:9px;color:#52525b;">)</span></label>'+mkDD(sc.id,'colorPaletteMood',DD_ANIM.colorPaletteMood,'Color mood...')+'</div>';
+        h+='<div><label class="lbl">Art Style <span style="font-size:11px;color:#8f9198;">(</span><button style="font-size:11px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="artStyle" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:11px;color:#8f9198;">)</span></label>'+mkDD(sc.id,'artStyle',DD_ANIM.artStyle,'Art style...')+'</div>';
+        h+='<div><label class="lbl">Color Palette <span style="font-size:11px;color:#8f9198;">(</span><button style="font-size:11px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="colorPaletteMood" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:11px;color:#8f9198;">)</span></label>'+mkDD(sc.id,'colorPaletteMood',DD_ANIM.colorPaletteMood,'Color mood...')+'</div>';
         h+='</div>';
         h+='<div style="margin-bottom:10px;"><label class="lbl">Animation Energy</label>'+rChips(sc.id,'animEnergy')+'</div>';
         h+='<div style="margin-bottom:10px;"><label class="lbl">Lighting</label>'+rChips(sc.id,'lighting')+'</div>';
@@ -3332,33 +3478,33 @@ function renderScenes(){
         // Realistic mode — Type of Shot (separate from Camera Movement)
         h+='<div class="g2" style="margin-bottom:10px;">';
         h+='<div>';
-        h+='<label class="lbl">Type of Shot <span style="color:#84CC16;font-size:9px;">determines image composition</span></label>';
-        h+=mkDD(sc.id,'shotType',shotOpts,'Select shot type...');
+        h+='<label class="lbl">Type of Shot <span style="color:#8f9198;font-size:11px;">determines image composition</span></label>';
+        h+=shotPick(sc.id,shotOpts,sc.shotType);
         // Show composition preview if shot type selected
         if(sc.shotType&&SHOT_COMPOSITION[sc.shotType]){
-          h+='<div style="margin-top:5px;padding:5px 8px;background:#141714;border:1px solid #84CC1622;border-radius:5px;font-size:10px;color:#71717a;font-style:italic;line-height:1.4;">'+SHOT_COMPOSITION[sc.shotType]+'</div>';
+          h+='<div style="margin-top:5px;padding:5px 8px;background:#131416;border:1px solid #84CC1622;border-radius:5px;font-size:12px;color:#b4b6bc;font-style:italic;line-height:1.4;">'+SHOT_COMPOSITION[sc.shotType]+'</div>';
         }
-        h+='<input class="inp" style="margin-top:6px;font-size:11px;" placeholder="Shot notes (e.g. subject left-aligned, negative space right...)" data-scid="'+sc.id+'" data-scf="shotNotes" value="'+(sc.shotNotes||'').replace(/"/g,'&quot;')+'"/>';
+        h+='<input class="inp" style="margin-top:6px;font-size:12px;" placeholder="Shot notes (e.g. subject left-aligned, negative space right...)" data-scid="'+sc.id+'" data-scf="shotNotes" value="'+(sc.shotNotes||'').replace(/"/g,'&quot;')+'"/>';
         h+='</div>';
         h+='<div>';
-        h+='<label class="lbl">Camera Movement <span style="color:#52525b;font-size:9px;">Kling / Seedance only</span></label>';
+        h+='<label class="lbl">Camera Movement <span style="color:#8f9198;font-size:11px;">Kling / Seedance only</span></label>';
         h+=mkDD(sc.id,'movement',movOpts,'Select movement...');
-        h+='<input class="inp" style="margin-top:6px;font-size:11px;" placeholder="Movement notes (e.g. 180° arc, slow acceleration...)" data-scid="'+sc.id+'" data-scf="movementNotes" value="'+(sc.movementNotes||'').replace(/"/g,'&quot;')+'"/>';
+        h+='<input class="inp" style="margin-top:6px;font-size:12px;" placeholder="Movement notes (e.g. 180° arc, slow acceleration...)" data-scid="'+sc.id+'" data-scf="movementNotes" value="'+(sc.movementNotes||'').replace(/"/g,'&quot;')+'"/>';
         h+='</div>';
         h+='</div>';
 
         h+='<div style="border-top:1px solid #1f1f23;margin:10px 0;"></div>';
         h+='<div class="g4" style="margin-bottom:10px;">';
-        h+='<div><label class="lbl">Camera Body <span style="font-size:9px;color:#52525b;">(</span><button style="font-size:9px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="cameraBody" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:9px;color:#52525b;">)</span></label>'+mkDD(sc.id,'cameraBody',DD_REAL.cameraBody,'Camera...')+'</div>';
+        h+='<div><label class="lbl">Camera Body <span style="font-size:11px;color:#8f9198;">(</span><button style="font-size:11px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="cameraBody" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:11px;color:#8f9198;">)</span></label>'+mkDD(sc.id,'cameraBody',DD_REAL.cameraBody,'Camera...')+'</div>';
         h+='<div><label class="lbl">Lens Type</label>'+mkDD(sc.id,'lensType',DD_REAL.lensType,'Lens...')+'</div>';
         h+='<div><label class="lbl">Focal Length</label>'+mkDD(sc.id,'focalLength',DD_REAL.focalLength,'mm...')+'</div>';
         h+='<div><label class="lbl">Aperture</label>'+mkDD(sc.id,'aperture',DD_REAL.aperture,'f-stop...')+'</div>';
         h+='</div>';
         h+='<div style="margin-bottom:10px;"><label class="lbl">Lighting Setup</label>'+rChips(sc.id,'lighting')+'</div>';
         h+='<div style="margin-bottom:10px;"><label class="lbl">Light Quality</label>'+rChips(sc.id,'lightQuality')+'</div>';
-        h+='<div><label class="lbl">Visual Look / Stock <span style="font-size:9px;color:#52525b;">(</span><button style="font-size:9px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="visualLook" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:9px;color:#52525b;">)</span></label>'+mkDD(sc.id,'visualLook',DD_REAL.visualLook,'Look...')+'</div>';
-        var ockb=function(f,lbl){return '<label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#d4d4d8;cursor:pointer;padding:5px 9px;background:#18181b;border:1px solid #27272a;border-radius:6px;"><input type="checkbox" data-scf="'+f+'" data-scid="'+sc.id+'"'+(sc[f]?' checked':'')+' style="accent-color:#84CC16;cursor:pointer;">'+lbl+'</label>';};
-        h+='<div style="grid-column:1/-1;margin-top:4px;"><label class="lbl">Optical Character <span style="font-size:9px;color:#52525b;">film feel for direct image models (</span><button style="font-size:9px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyoptical data-scid="'+sc.id+'">Apply to all</button><span style="font-size:9px;color:#52525b;">)</span></label><div style="display:flex;flex-wrap:wrap;gap:8px;">'+ockb('halationDiff','🌅 Halation Diffusion')+ockb('lensAberr','🔮 Lens Aberrations')+ockb('softFocus','🫧 Soft Focus')+'</div></div>';
+        h+='<div><label class="lbl">Visual Look / Stock <span style="font-size:11px;color:#8f9198;">(</span><button style="font-size:11px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyall="visualLook" data-scid="'+sc.id+'">Apply to all</button><span style="font-size:11px;color:#8f9198;">)</span></label>'+mkDD(sc.id,'visualLook',DD_REAL.visualLook,'Look...')+'</div>';
+        var ockb=function(f,lbl){return '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d4d4d8;cursor:pointer;padding:5px 9px;background:#18181b;border:1px solid #27272a;border-radius:6px;"><input type="checkbox" data-scf="'+f+'" data-scid="'+sc.id+'"'+(sc[f]?' checked':'')+' style="accent-color:#84CC16;cursor:pointer;">'+lbl+'</label>';};
+        h+='<div style="grid-column:1/-1;margin-top:4px;"><label class="lbl">Optical Character <span style="font-size:11px;color:#8f9198;">film feel for direct image models (</span><button style="font-size:11px;color:#84CC16;background:none;border:none;cursor:pointer;padding:0;font-family:DM Sans,sans-serif;" data-applyoptical data-scid="'+sc.id+'">Apply to all</button><span style="font-size:11px;color:#8f9198;">)</span></label><div style="display:flex;flex-wrap:wrap;gap:8px;">'+ockb('halationDiff','🌅 Halation Diffusion')+ockb('lensAberr','🔮 Lens Aberrations')+ockb('softFocus','🫧 Soft Focus')+'</div></div>';
       }
       h+='</div>';
     }
@@ -3382,6 +3528,15 @@ function renderScenes(){
       }
     }
   });
+  c.querySelectorAll('[data-shotpick]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var sid=parseInt(this.getAttribute('data-shotpick')),val=this.getAttribute('data-val');
+      var sc=S.scenes.find(function(s){return s.id===sid;});if(!sc)return;
+      updSc(sid,'shotType',sc.shotType===val?'':val);
+      renderScenes();
+      var again=document.querySelector('[data-shotpick="'+sid+'"][data-val="'+val.replace(/"/g,'\\"')+'"]');if(again)again.focus();
+    });
+  });
   c.querySelectorAll('.chip[data-scid]').forEach(function(el){
     el.addEventListener('click',function(){
       var sid=parseInt(this.getAttribute('data-scid')),fld=this.getAttribute('data-scf'),val=this.getAttribute('data-val');
@@ -3394,7 +3549,13 @@ function renderScenes(){
     });
   });
   c.querySelectorAll('[data-togsc]').forEach(function(el){el.addEventListener('click',function(){togSc(parseInt(this.getAttribute('data-togsc')));});});
-  c.querySelectorAll('[data-rmsc]').forEach(function(el){el.addEventListener('click',function(){removeScene(parseInt(this.getAttribute('data-rmsc')));});});
+  // v13i: delete asks once, inline — first tap arms the button for 3s, second tap removes.
+  c.querySelectorAll('[data-rmsc]').forEach(function(el){el.addEventListener('click',function(){
+    var b=this;
+    if(b.getAttribute('data-armed')){removeScene(parseInt(b.getAttribute('data-rmsc')));return;}
+    b.setAttribute('data-armed','1');b.innerHTML='Delete scene?';b.setAttribute('aria-label','Confirm delete scene');
+    setTimeout(function(){if(document.body.contains(b)){b.removeAttribute('data-armed');b.innerHTML='&#10005;';b.setAttribute('aria-label','Delete scene');}},3000);
+  });});
   c.querySelectorAll('[data-applyoptical]').forEach(function(el){
     el.addEventListener('click',function(){
       var sid=parseInt(this.getAttribute('data-scid'));
@@ -3490,29 +3651,29 @@ function renderPanels(){
     var mg=p.movementGuide||{};var cap=p.caption||{};
     h+='<div class="scCard"><div style="padding:12px;">';
     h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">';
-    h+='<div style="width:22px;height:22px;background:linear-gradient(135deg,#7c3aed,#5b21b6);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Bebas Neue;font-size:13px;color:#fff;flex-shrink:0;">'+(idx+1)+'</div>';
+    h+='<div style="width:22px;height:22px;background:#3a3d43;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Bebas Neue;font-size:13px;color:#fff;flex-shrink:0;">'+(idx+1)+'</div>';
     h+='<input class="inp" style="flex:1;" placeholder="Narrative function (e.g. Problem, Discovery, Hook...)" value="'+(p.function||'').replace(/"/g,'&quot;')+'" data-pnid="'+p.id+'" data-pnf="function">';
     h+='<button class="btnD" data-rmpn="'+p.id+'">&#10005;</button>';
     h+='</div>';
     h+='<label class="lbl">Beat (narrative moment)</label><input class="inp" style="margin-bottom:8px;" placeholder="e.g. late night stress before bed" value="'+(p.beat||'').replace(/"/g,'&quot;')+'" data-pnid="'+p.id+'" data-pnf="beat">';
 
     h+='<div class="g2" style="margin-bottom:8px;">';
-    h+='<div><label class="lbl">Framing <span style="color:#52525b;font-size:9px;">→ image</span></label><select class="inp" data-pnid="'+p.id+'" data-pnf="framing"><option value="">Select...</option>';
+    h+='<div><label class="lbl">Framing <span style="color:#8f9198;font-size:11px;">→ image</span></label><select class="inp" data-pnid="'+p.id+'" data-pnf="framing"><option value="">Select...</option>';
     SB_FRAMING_OPTS.forEach(function(o){h+='<option'+(o===p.framing?' selected':'')+'>'+o+'</option>';});
     h+='</select></div>';
-    h+='<div><label class="lbl">Caption Weight <span style="color:#52525b;font-size:9px;">rhythm — not every panel is a hero</span></label><select class="inp" data-pnid="'+p.id+'" data-pnf="captionWeight">';
+    h+='<div><label class="lbl">Caption Weight <span style="color:#8f9198;font-size:11px;">rhythm — not every panel is a hero</span></label><select class="inp" data-pnid="'+p.id+'" data-pnf="captionWeight">';
     [['none','None — visual only'],['support','Support — small note'],['hero','Hero — key beat']].forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===(p.captionWeight||'none')?' selected':'')+'>'+o[1]+'</option>';});
     h+='</select></div>';
     h+='</div>';
     if((p.captionWeight||'none')!=='none'){
       h+='<div class="g2" style="margin-bottom:8px;">';
       h+='<div><label class="lbl">Caption Headline</label><input class="inp" placeholder="short line..." value="'+(cap.headline||'').replace(/"/g,'&quot;')+'" data-pnid="'+p.id+'" data-pnf="caption.headline"></div>';
-      h+='<div><label class="lbl">Caption Subtext <span style="color:#52525b;font-size:9px;">optional</span></label><input class="inp" placeholder="footer note..." value="'+(cap.subtext||'').replace(/"/g,'&quot;')+'" data-pnid="'+p.id+'" data-pnf="caption.subtext"></div>';
+      h+='<div><label class="lbl">Caption Subtext <span style="color:#8f9198;font-size:11px;">optional</span></label><input class="inp" placeholder="footer note..." value="'+(cap.subtext||'').replace(/"/g,'&quot;')+'" data-pnid="'+p.id+'" data-pnf="caption.subtext"></div>';
       h+='</div>';
     }
 
     h+='<div style="border-top:1px solid #1f1f23;margin:10px 0;padding-top:10px;">';
-    h+='<label class="lbl" style="color:#a78bfa;">Movement Guide <span style="color:#52525b;font-size:9px;">→ Seedance/Kling only, not baked into image</span></label>';
+    h+='<label class="lbl" style="color:#b4b6bc;">Movement Guide <span style="color:#8f9198;font-size:11px;">→ Seedance/Kling only, not baked into image</span></label>';
     h+='<div class="g4" style="margin-bottom:6px;">';
     h+='<div><select class="inp" data-pnid="'+p.id+'" data-pnf="movementGuide.move"><option value="">Move...</option>';
     SB_MOVE_OPTS.forEach(function(o){h+='<option'+(o===mg.move?' selected':'')+'>'+o+'</option>';});
@@ -3851,7 +4012,7 @@ function renderWholeMovementResult(){
   if(val){
     box.innerHTML='<div class="pbox" id="sbWholeFinal">'+val+'<button class="cpBtn" data-cpel="sbWholeFinal">Copy</button></div>';
   } else {
-    box.innerHTML='<div style="text-align:center;padding:16px;color:#52525b;font-size:11px;">Not generated yet — paste the AI response above and save.</div>';
+    box.innerHTML='<div style="text-align:center;padding:16px;color:#8f9198;font-size:12px;">Not generated yet — paste the AI response above and save.</div>';
   }
 }
 
@@ -3886,7 +4047,7 @@ function genStoryboard(){
   save();
   var box=document.getElementById('sbOutBox');
   if(!S.storyboard.panels.length){
-    box.innerHTML='<div style="text-align:center;padding:24px 12px;color:#52525b;font-size:12px;">Add at least 1 panel first.</div>';
+    box.innerHTML='<div style="text-align:center;padding:24px 12px;color:#8f9198;font-size:12px;">Add at least 1 panel first.</div>';
     return;
   }
   var grid=bldStoryboardGridPrompt(),sd=bldStoryboardSeedance(),kl=bldStoryboardKling();
@@ -4254,7 +4415,7 @@ function exposureDecision(sc){
   var med=mediumFor(sc);
   var env=((sc.time||'')+' '+(sc.location||'')+' '+arrS(sc.lighting)).toLowerCase();
   var night=/night|neon|low key|moody|dark|chiaroscuro/.test(env);
-  if(med==='phone')return'computational Smart HDR exposure — lifted shadows, balanced tones, slightly flat but punchy, the honest phone-camera look';
+  if(med==='phone')return'computational Smart HDR exposure — lifted shadows, balanced tones, slightly flat but punchy, the honest '+(deviceCapture(sc)?'action-camera':'phone-camera')+' look';
   if(med==='film'){
     return night
       ?'exposed for the highlights — neon and practicals hold their color while shadows crush to true black with no lifted detail'
@@ -4383,6 +4544,15 @@ function higgsRigToken(sc){
 // never what was lit or how it was framed.
 function phoneCapture(sc){
   return '26mm-equivalent wide lens on a small phone sensor, held close to the subject: whatever is nearest the lens renders noticeably larger than it should be, the face widens slightly toward the centre of the frame, and the background falls away wide and far behind. Deep depth of field, with the near subject, the middle of the room and the far background all holding the same sharpness and no subject separation anywhere. Mild barrel distortion and slightly soft corners. Aggressive computational sharpening over-renders fabric weave and skin texture and leaves a thin bright halo along high-contrast edges. Phone tone mapping: highlights held back rather than allowed to clip, midtones sitting slightly flat, skin rendered soft and low in contrast, colour saturated without becoming harsh';
+}
+// v13i: GoPro and drone are neither cinema bodies nor phones. Before this, the image prompt
+// described a GoPro as a phone and a drone as "Shot on IMAX, Cooke S4 lens" (higgsRig fallback).
+// They now carry their own LOOK_DICT capture line; video builders already handled them.
+function isAerialCam(sc){return /mavic|drone|aerial/i.test(effRig(sc).cameraBody||'');}
+function deviceCapture(sc){
+  var cam=effRig(sc).cameraBody||'';
+  if(/gopro|mavic|drone|aerial/i.test(cam)&&LOOK_DICT[cam])return LOOK_DICT[cam].img;
+  return '';
 }
 // Grade-only look tokens (lighting + visual look) — EXCLUDES camera/lens so the
 // Higgsfield named-gear token owns the optics and nothing double-describes it (anti-clash).
@@ -4697,7 +4867,10 @@ function bldImg(sc){
   var medImg=mediumFor(sc);
   if(medImg==='phone'){
     // Phone: amateur-capture vocabulary, zero named gear (see phoneCapture rationale).
-    pts.push('CAPTURE: '+phoneCapture(sc));
+    pts.push('CAPTURE: '+(deviceCapture(sc)||phoneCapture(sc)));
+  } else if(deviceCapture(sc)){
+    // Drone: no Higgsfield body exists for it — describe the aerial capture, name no cinema gear.
+    pts.push('CAPTURE: '+deviceCapture(sc));
   } else {
     // Realistic non-phone: Higgsfield named-gear token replaces effect descriptions.
     var hrt=bldImg._hrt=higgsRigToken(sc);
@@ -4736,6 +4909,9 @@ function bldImg(sc){
     // v13e: this clause sat immediately before the one above and asks for the opposite.
     // Small sensors do not layer depth; leaving both in produced partial separation.
     baseStack=baseStack.replace('atmospheric depth layering between foreground and background, ','');
+  } else if(isAerialCam(sc)){
+    // v13i: drone = small sensor at distance, deep focus; aerial haze layering stays.
+    baseStack=baseStack.replace('one plane of focus placed on a specific named surface with everything outside it left unresolved, shadows left unfilled wherever no light reaches','near and far rendered equally sharp by a small sensor with no subject separation');
   }
   pts.push((hasCustomStyle||formalStyle)?baseStack:(baseStack+PHOTOREALISM_AESTHETIC));
   if(mediumFor(sc)!=='phone')pts.push(defectTokens());
@@ -4799,7 +4975,9 @@ function bldImgProse(sc){
   var loc=[];if(sc.location)loc.push(sc.location);if(sc.time)loc.push(sc.time);
   if(loc.length)L.push([6,pCap(pClean('set in '+loc.join(', ')))+'.']);
   if(medP==='phone'){
-    L.push([8,pCap(phoneCapture(sc))+'.']);
+    L.push([8,pCap(deviceCapture(sc)||phoneCapture(sc))+'.']);
+  } else if(deviceCapture(sc)){
+    L.push([8,pCap(deviceCapture(sc))+'.']);
   } else {
     var hrt=higgsRigToken(sc);
     L.push([8,pClean(hrt.line+', for '+pDof(hrt.ap))+'.']);
@@ -4820,7 +4998,9 @@ function bldImgProse(sc){
   var instr=cleanInstr();
   if(instr)L.push([5,pClean(instr)+(/[.!?]$/.test(instr)?'':'.')]);
   var closer=medP==='phone'
-    ?'It should read as a phone photograph: the same sharpness held from near to far, texture over-rendered by computational sharpening, and skin left with its real pores and marks.'
+    ?'It should read as '+(deviceCapture(sc)?'an action-camera':'a phone')+' photograph: the same sharpness held from near to far, texture over-rendered by computational sharpening, and skin left with its real pores and marks.'
+    :isAerialCam(sc)
+    ?'It should read as a real aerial photograph: one motivated light source with its shadows left unfilled, and near and far held equally sharp by a small sensor.'
     :'It should read as a real photograph: one motivated light source with its shadows left unfilled, the plane of focus placed on one specific surface, and everything outside that plane left unresolved.';
   L.push([10,closer]);
   var ar=(!p.platform&&p.genre==='Drama Reel (Vertical)')?'9:16':p.platform&&p.platform.indexOf('9:16')>-1?'9:16':p.platform&&p.platform.indexOf('4:5')>-1?'4:5':p.platform&&p.platform.indexOf('2.39')>-1?'2.39:1':'16:9';
@@ -4981,7 +5161,7 @@ function bldSeed(sc){
   // ambient environment life, defined end-state, diegetic audio (full Seedance dialect)
   if(!isAnim){
     var medS=mediumFor(sc);
-    parts.push('MOTION REALISM: '+MOTION_TEXTURE.seed+(medS==='phone'?'; authentic phone capture — handheld micro-jitter survives stabilization, momentary exposure adaptation and brief focus hunting as the camera moves':''));
+    parts.push('MOTION REALISM: '+MOTION_TEXTURE.seed+(medS==='phone'?'; authentic '+(deviceCapture(sc)?'action-camera':'phone')+' capture — handheld micro-jitter survives stabilization, momentary exposure adaptation and brief focus hunting as the camera moves':''));
     parts.push('AMBIENT MOTION: '+ambientMotion(sc));
     var expS=exposureDecision(sc);
     if(expS)parts.push('EXPOSURE: '+expS);
@@ -5190,17 +5370,17 @@ function renderBlockPlan(){
   var blocks=buildBlockPlan();
   var isMV=S.proj.genre==='Music Video';
   var h='<div class="card" style="border-color:#84CC1633;margin-bottom:14px;">';
-  h+='<div style="font-size:12px;font-weight:600;color:#a3e635;margin-bottom:8px;">&#127916; SEEDANCE BLOCK PLAN &mdash; '+blocks.length+' generation'+(blocks.length>1?'s':'')+' &middot; '+blocks.reduce(function(a,b){return a+b.dur;},0)+'s total</div>';
+  h+='<div style="font-size:12px;font-weight:600;color:#ececef;margin-bottom:8px;">SEEDANCE BLOCK PLAN &mdash; '+blocks.length+' generation'+(blocks.length>1?'s':'')+' &middot; '+blocks.reduce(function(a,b){return a+b.dur;},0)+'s total</div>';
   var pm=packModeActive();
   h+='<div style="display:flex;gap:6px;margin-bottom:8px;">';
-  h+='<span style="font-size:10px;padding:3px 10px;border-radius:14px;cursor:pointer;border:1px solid '+(pm==='strict'?'#a3e635':'#2a2e2a')+';color:'+(pm==='strict'?'#a3e635':'#71717a')+';" data-packmode="strict" title="Break blocks at '+(S.proj.genre==='Music Video'?'song section':'location/time')+' changes — strongest continuity anchor">Strict boundaries</span>';
-  h+='<span style="font-size:10px;padding:3px 10px;border-radius:14px;cursor:pointer;border:1px solid '+(pm==='pack'?'#a3e635':'#2a2e2a')+';color:'+(pm==='pack'?'#a3e635':'#71717a')+';" data-packmode="pack" title="Pack scenes into the fewest generations — only 15s / 3-shot / manual breaks apply">Max pack</span>';
+  h+='<span style="font-size:12px;padding:3px 10px;border-radius:14px;cursor:pointer;border:1px solid '+(pm==='strict'?'#a3e635':'#27292d')+';color:'+(pm==='strict'?'#a3e635':'#5b5e65')+';" data-packmode="strict" title="Break blocks at '+(S.proj.genre==='Music Video'?'song section':'location/time')+' changes — strongest continuity anchor">Strict boundaries</span>';
+  h+='<span style="font-size:12px;padding:3px 10px;border-radius:14px;cursor:pointer;border:1px solid '+(pm==='pack'?'#a3e635':'#27292d')+';color:'+(pm==='pack'?'#a3e635':'#5b5e65')+';" data-packmode="pack" title="Pack scenes into the fewest generations — only 15s / 3-shot / manual breaks apply">Max pack</span>';
   h+='</div>';
   if(blocks.syncActive){
-    h+='<div style="font-size:10px;color:#4ade80;margin-bottom:6px;">&#9201; SYNC ON &mdash; audio segments use ACTUAL song timestamps from the MV table.</div>';
-    blocks.syncWarn.forEach(function(w){h+='<div style="font-size:10px;color:#fbbf24;margin-bottom:4px;">&#9888; '+w+'</div>';});
+    h+='<div style="font-size:12px;color:#4ade80;margin-bottom:6px;">&#9201; SYNC ON &mdash; audio segments use ACTUAL song timestamps from the MV table.</div>';
+    blocks.syncWarn.forEach(function(w){h+='<div style="font-size:12px;color:#fbbf24;margin-bottom:4px;">&#9888; '+w+'</div>';});
   }
-  h+='<div style="font-size:10px;color:#71717a;margin-bottom:10px;">Each block = one Seedance generation (&le;15s, &le;3 shots). '+(isMV?'Cut the song to each AUDIO SEGMENT and upload as @Audio1 per block.':(pm==='strict'?'Blocks break at every location + time change.':'Max pack: scenes are packed into the fewest generations \u2014 one block may span more than one location.'))+' Use &#9986; to force a block break before a scene.</div>';
+  h+='<div style="font-size:12px;color:#b4b6bc;margin-bottom:10px;">Each block = one Seedance generation (&le;15s, &le;3 shots). '+(isMV?'Cut the song to each AUDIO SEGMENT and upload as @Audio1 per block.':(pm==='strict'?'Blocks break at every location + time change.':'Max pack: scenes are packed into the fewest generations \u2014 one block may span more than one location.'))+' Use &#9986; to force a block break before a scene.</div>';
   blocks.forEach(function(b,i){
     var prompt=bldSeedBlock(b,i);
     // v13a C2: a Max-pack block can cross locations \u2014 label every distinct one, not just the first.
@@ -5212,24 +5392,24 @@ function renderBlockPlan(){
       label=escapeHtml(locs.join(' \u2192 '));
     }
     var exp=!!blkExpanded[i];
-    h+='<div style="margin-bottom:10px;background:#141714;border:1px solid #2a2e2a;border-radius:9px;padding:10px 12px;">';
+    h+='<div style="margin-bottom:10px;background:#131416;border:1px solid #27292d;border-radius:9px;padding:10px 12px;">';
     h+='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:'+(exp?'6px':'0')+';">';
     h+='<span class="bA">BLOCK '+(i+1)+'</span><span class="bB">'+label+'</span>';
-    h+='<span style="font-size:10px;color:#71717a;font-family:JetBrains Mono;">'+b.scenes.length+' shot'+(b.scenes.length>1?'s':'')+' &middot; '+b.dur+'s'+(isMV?' &middot; AUDIO '+fmtMMSS(b.audioStart)+'&ndash;'+fmtMMSS(b.audioStart+b.dur)+((blocks.syncActive&&!b.syncAnchored)?' (est)':''):'')+'</span>';
+    h+='<span style="font-size:12px;color:#b4b6bc;font-family:JetBrains Mono;">'+b.scenes.length+' shot'+(b.scenes.length>1?'s':'')+' &middot; '+b.dur+'s'+(isMV?' &middot; AUDIO '+fmtMMSS(b.audioStart)+'&ndash;'+fmtMMSS(b.audioStart+b.dur)+((blocks.syncActive&&!b.syncAnchored)?' (est)':''):'')+'</span>';
     // char-count meta stays in the always-visible header so warnings survive collapse
-    h+='<span style="font-size:9px;color:'+(prompt.length>2000?'#fbbf24':'#52525b')+';font-family:JetBrains Mono;">'+prompt.length+'c'+(prompt.length>2000?' &#9888;':'')+'</span>';
-    h+='<button class="btnG" style="margin-left:auto;padding:3px 10px;font-size:10px;" data-blkexp="'+i+'">'+(exp?'Collapse &#9650;':'Expand &#9660;')+'</button>';
-    h+='<button class="btnG" style="padding:3px 10px;font-size:10px;" data-cpblk="blkP_'+i+'">&#128203; Copy</button></div>';
+    h+='<span style="font-size:11px;color:'+(prompt.length>2000?'#fbbf24':'#3a3d43')+';font-family:JetBrains Mono;">'+prompt.length+'c'+(prompt.length>2000?' &#9888;':'')+'</span>';
+    h+='<button class="btnG" style="margin-left:auto;padding:3px 10px;font-size:12px;" data-blkexp="'+i+'">'+(exp?'Collapse &#9650;':'Expand &#9660;')+'</button>';
+    h+='<button class="btnG" style="padding:3px 10px;font-size:12px;" data-cpblk="blkP_'+i+'">Copy</button></div>';
     // body only when expanded; <pre> is always in the DOM (display:none when collapsed) so Copy reads its text
     h+='<div style="display:'+(exp?'block':'none')+';">';
     h+='<div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;">';
     b.scenes.forEach(function(sc){
-      h+='<span style="font-size:9px;padding:2px 6px;border-radius:4px;background:#1f231f;color:#a1a1aa;border:1px solid '+(sc.blockBreak?'#a3e635':'#2a2e2a')+';cursor:pointer;" data-blkbreak="'+sc.id+'" title="Toggle: start a new block at this scene">&#9986; '+escapeHtml(sc.title||'Scene')+'</span>';
+      h+='<span style="font-size:11px;padding:2px 6px;border-radius:4px;background:#1f231f;color:#a1a1aa;border:1px solid '+(sc.blockBreak?'#a3e635':'#27292d')+';cursor:pointer;" data-blkbreak="'+sc.id+'" title="Toggle: start a new block at this scene">&#9986; '+escapeHtml(sc.title||'Scene')+'</span>';
     });
     h+='</div>';
-    h+='<div style="font-size:9px;color:#52525b;margin-bottom:4px;">'+prompt.length+' chars'+(prompt.length>2000?' &mdash; &#9888; over 2000, trim style language':'')+'</div>';
+    h+='<div style="font-size:11px;color:#8f9198;margin-bottom:4px;">'+prompt.length+' chars'+(prompt.length>2000?' &mdash; &#9888; over 2000, trim style language':'')+'</div>';
     h+='</div>';
-    h+='<pre id="blkP_'+i+'" style="white-space:pre-wrap;font-size:10px;color:#d4d4d8;font-family:JetBrains Mono;line-height:1.5;margin:'+(exp?'6px 0 0':'0')+';max-height:220px;overflow:auto;display:'+(exp?'block':'none')+';">'+prompt.replace(/</g,'&lt;')+'</pre>';
+    h+='<pre id="blkP_'+i+'" style="white-space:pre-wrap;font-size:12px;color:#d4d4d8;font-family:JetBrains Mono;line-height:1.5;margin:'+(exp?'6px 0 0':'0')+';max-height:220px;overflow:auto;display:'+(exp?'block':'none')+';">'+prompt.replace(/</g,'&lt;')+'</pre>';
     h+='</div>';
   });
   h+='</div>';
@@ -5257,13 +5437,13 @@ function genAll(){
   h+=(S.proj.type?'<span class="bA">'+S.proj.type+'</span>':'');
   h+=(S.proj.genre?'<span class="bB">'+S.proj.genre+'</span>':'');
   h+=(isAnim?'<span class="bP">Animated</span>':'<span class="bG">Realistic</span>');
-  h+='<span style="font-size:10px;color:'+(doneCount===S.scenes.length?'#4ade80':'#71717a')+';margin-left:auto;font-family:JetBrains Mono;">'+doneCount+'/'+S.scenes.length+' generated</span></div>';
-  if(sa)h+='<div style="font-size:10px;color:#52525b;font-family:JetBrains Mono;line-height:1.5;border-top:1px solid #2a2e2a;margin-top:6px;padding-top:6px;">'+sa+'</div>';
+  h+='<span title="Scenes you marked as done after generating them in your AI tool" style="font-size:12px;color:'+(S.scenes.length&&doneCount===S.scenes.length?'#4ade80':'#8f9198')+';margin-left:auto;font-family:JetBrains Mono;">'+doneCount+'/'+S.scenes.length+' marked done</span></div>';
+  if(sa)h+='<div style="font-size:12px;color:#8f9198;font-family:JetBrains Mono;line-height:1.5;border-top:1px solid #27292d;margin-top:6px;padding-top:6px;">'+sa+'</div>';
   h+='</div>';
 
   // Block plan (Seedance multi-shot generations) — default ON for MV, opt-in otherwise
-  h+='<div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;"><button class="'+(blockPlanActive()?'btnP':'btnG')+'" id="blkToggleBtn" style="font-size:11px;">&#127916; Block Plan (Seedance &le;15s multi-shot): '+(blockPlanActive()?'ON':'OFF')+'</button>';
-  h+='<button class="btnG" id="filterSafeBtn" style="font-size:11px;" title="When a Seedance/Higgsfield prompt gets rejected: generates a rewrite instruction to paste into your AI tool along with the blocked prompt. Reframes false-positive wording without changing the shot.">&#128737; Filter-Safe Rewrite</button></div>';
+  h+='<div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;"><button class="'+(blockPlanActive()?'btnP':'btnG')+'" id="blkToggleBtn" style="font-size:12px;">Block Plan (Seedance &le;15s multi-shot): '+(blockPlanActive()?'ON':'OFF')+'</button>';
+  h+='<button class="btnG" id="filterSafeBtn" style="font-size:12px;" title="When a Seedance/Higgsfield prompt gets rejected: generates a rewrite instruction to paste into your AI tool along with the blocked prompt. Reframes false-positive wording without changing the shot.">Filter-Safe Rewrite</button></div>';
   h+='<div id="filterSafeBox" class="sBox" style="display:none;white-space:pre-wrap;margin-bottom:14px;position:relative;"></div>';
   if(blockPlanActive())h+=renderBlockPlan();
 
@@ -5273,29 +5453,33 @@ function genAll(){
     var hasDlg=sc.dialog&&sc.dialog.trim()&&sc.dialog.trim().toUpperCase()!=='NONE';
     var isDone=sc.progress&&sc.progress.generated;
     var isExp=!!outExpanded[sc.id];
+    // v13i: a scene with no action yet would copy a prompt with no subject — disable copy until it has one.
+    var isEmpty=!String(sc.script||'').trim()&&!String(sc.title||'').trim();
+    var cpDis=isEmpty?' disabled title="Write this scene\'s action in the Scene Editor first"':'';
 
-    h+='<div style="margin-bottom:12px;background:#141714;border:1px solid '+(isDone?'#16a34a44':'#2a2e2a')+';border-radius:9px;overflow:hidden;">';
+    h+='<div style="margin-bottom:12px;background:#131416;border:1px solid '+(isDone?'#16a34a44':'#27292d')+';border-radius:9px;overflow:hidden;">';
 
     // Header row: number, title, badges, generated toggle, expand
     h+='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;">';
-    h+='<div style="width:26px;height:26px;background:linear-gradient(135deg,#84CC16,#65a30d);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Bebas Neue;font-size:14px;color:#0a0f0a;flex-shrink:0;">S'+(idx+1)+'</div>';
-    h+='<span style="font-family:Bebas Neue;font-size:16px;color:#a3e635;letter-spacing:.04em;">'+escapeHtml(sc.title||'SCENE '+(idx+1))+'</span>';
-    if(sc.beat)h+='<span class="bB" style="font-size:9px;">'+sc.beat+'</span>';
-    if(sc.shotType)h+='<span class="bA" style="font-size:9px;">'+sc.shotType+'</span>';
+    h+='<div style="width:26px;height:26px;background:#84CC16;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Bebas Neue;font-size:14px;color:#0b0d08;flex-shrink:0;">S'+(idx+1)+'</div>';
+    h+='<span style="font-family:Bebas Neue;font-size:16px;color:#ececef;letter-spacing:.04em;">'+escapeHtml(sc.title||'SCENE '+(idx+1))+'</span>';
+    if(sc.beat)h+='<span class="bB" style="font-size:11px;">'+sc.beat+'</span>';
+    if(sc.shotType)h+='<span class="bA" style="font-size:11px;">'+sc.shotType+'</span>';
     var wideFace=(sc.shotType==='WS'||sc.shotType==='Extreme Wide');
-    if(wideFace)h+='<span title="Face renders small in wide shots \u2014 fix with a Nano Banana edit pass after generating" style="background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b33;border-radius:20px;padding:2px 8px;font-size:9px;">&#9888; face small</span>';
-    if(sc.brollOnly)h+='<span style="background:#2a2e2a;color:#71717a;border-radius:20px;padding:2px 8px;font-size:9px;">B-roll</span>';
-    if(hasDlg)h+='<span class="bA" style="font-size:9px;">&#128172; DIALOG</span>';
+    if(wideFace)h+='<span title="Face renders small in wide shots \u2014 fix with a Nano Banana edit pass after generating" style="background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b33;border-radius:20px;padding:2px 8px;font-size:11px;">&#9888; face small</span>';
+    if(sc.brollOnly)h+='<span style="background:#27292d;color:#b4b6bc;border-radius:20px;padding:2px 8px;font-size:11px;">B-roll</span>';
+    if(hasDlg)h+='<span class="bA" style="font-size:11px;">DIALOG</span>';
     h+='<div style="flex:1;"></div>';
-    h+='<button data-outprog="'+sc.id+'" title="Mark as generated in your AI video tool" style="background:'+(isDone?'#16a34a22':'transparent')+';border:1px solid '+(isDone?'#16a34a55':'#3f3f46')+';border-radius:20px;color:'+(isDone?'#4ade80':'#71717a')+';font-size:10px;padding:3px 10px;cursor:pointer;font-family:DM Sans,sans-serif;">'+(isDone?'&#10003; Generated':'Mark done')+'</button>';
-    h+='<button data-outexp="'+sc.id+'" style="background:transparent;border:1px solid #3f3f46;border-radius:6px;color:#a1a1aa;font-size:10px;padding:3px 10px;cursor:pointer;font-family:DM Sans,sans-serif;">'+(isExp?'Collapse &#9650;':'Expand &#9660;')+'</button>';
+    h+='<button data-outprog="'+sc.id+'" title="Mark as generated in your AI video tool" style="background:'+(isDone?'#16a34a22':'transparent')+';border:1px solid '+(isDone?'#16a34a55':'#3a3d43')+';border-radius:20px;color:'+(isDone?'#4ade80':'#b4b6bc')+';font-size:12px;padding:3px 10px;cursor:pointer;font-family:DM Sans,sans-serif;">'+(isDone?'&#10003; Generated':'Mark done')+'</button>';
+    h+='<button data-outexp="'+sc.id+'" style="background:transparent;border:1px solid #3a3d43;border-radius:6px;color:#b4b6bc;font-size:12px;padding:3px 10px;cursor:pointer;font-family:DM Sans,sans-serif;">'+(isExp?'Collapse &#9650;':'Expand &#9660;')+'</button>';
     h+='</div>';
 
     // Copy row — direct copy without expanding (cpEl reads hidden textareas)
     h+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px;">';
-    h+='<button class="btnG" style="font-size:11px;padding:5px 12px;" data-cpel="oi'+sc.id+'">&#128444; Copy Image</button>';
-    h+='<button class="btnG" style="font-size:11px;padding:5px 12px;" data-cpel="ok'+sc.id+'">&#127916; Copy Kling</button>';
-    h+='<button class="btnG" style="font-size:11px;padding:5px 12px;" data-cpel="os'+sc.id+'">&#127919; Copy Seedance</button>';
+    h+='<button class="btnG" style="font-size:12px;padding:5px 12px;" data-cpel="oi'+sc.id+'"'+cpDis+'>Copy Image</button>';
+    h+='<button class="btnG" style="font-size:12px;padding:5px 12px;" data-cpel="ok'+sc.id+'"'+cpDis+'>Copy Kling</button>';
+    h+='<button class="btnG" style="font-size:12px;padding:5px 12px;" data-cpel="os'+sc.id+'"'+cpDis+'>Copy Seedance</button>';
+    if(isEmpty)h+='<span style="font-size:12px;color:#8f9198;align-self:center;">Empty scene \u2014 add an action in the Scene Editor</span>';
     h+='</div>';
 
     // Hidden canonical prompt sources
@@ -5304,14 +5488,14 @@ function genAll(){
     h+='<textarea id="os'+sc.id+'" style="display:none;" readonly>'+escapeHtml(sP)+'</textarea>';
 
     // Expand panel — full prompt inspector
-    h+='<div id="oe'+sc.id+'" style="display:'+(isExp?'block':'none')+';border-top:1px solid #2a2e2a;padding:10px 12px;">';
-    if(sc.script)h+='<div style="padding:7px 10px;background:#0d0f0d;border-radius:5px;border-left:3px solid #84CC1644;font-size:11px;color:#71717a;font-style:italic;margin-bottom:10px;">'+sc.script+'</div>';
-    h+='<div style="margin-bottom:4px;display:flex;gap:5px;align-items:center;"><span class="bA">Image Prompt</span><span style="font-size:10px;color:#52525b;">GPT Image 2 / Nano Banana Pro / Higgsfield · negative embedded as AVOID block</span></div>';
-    if(wideFace)h+='<div style="padding:6px 10px;background:#f59e0b11;border:1px solid #f59e0b33;border-radius:5px;font-size:10px;color:#fbbf24;margin-bottom:6px;">&#9888; Wide shot \u2014 face will render small and may distort (pixel budget). After generating, run an edit pass in Nano Banana: <i>"keep everything identical, redraw only the face to match reference"</i>.</div>';
+    h+='<div id="oe'+sc.id+'" style="display:'+(isExp?'block':'none')+';border-top:1px solid #27292d;padding:10px 12px;">';
+    if(sc.script)h+='<div style="padding:7px 10px;background:#0d0f0d;border-radius:5px;border-left:3px solid #84CC1644;font-size:12px;color:#b4b6bc;font-style:italic;margin-bottom:10px;">'+sc.script+'</div>';
+    h+='<div style="margin-bottom:4px;display:flex;gap:5px;align-items:center;"><span class="bA">Image Prompt</span><span style="font-size:12px;color:#8f9198;">GPT Image 2 / Nano Banana Pro / Higgsfield · negative embedded as AVOID block</span></div>';
+    if(wideFace)h+='<div style="padding:6px 10px;background:#f59e0b11;border:1px solid #f59e0b33;border-radius:5px;font-size:12px;color:#fbbf24;margin-bottom:6px;">&#9888; Wide shot \u2014 face will render small and may distort (pixel budget). After generating, run an edit pass in Nano Banana: <i>"keep everything identical, redraw only the face to match reference"</i>.</div>';
     h+='<div class="pbox" style="margin-bottom:10px;">'+escapeHtml(imgP)+'<button class="cpBtn" data-cpel="oi'+sc.id+'">Copy</button></div>';
-    h+='<div style="margin-bottom:4px;display:flex;gap:5px;"><span class="bP">Kling AI</span>'+(hasDlg?'<span class="bA" style="font-size:9px;">&#128172; Dialog</span>':'')+'</div>';
+    h+='<div style="margin-bottom:4px;display:flex;gap:5px;"><span class="bP">Kling AI</span>'+(hasDlg?'<span class="bA" style="font-size:11px;">&#128172; Dialog</span>':'')+'</div>';
     h+='<div class="pbox" style="margin-bottom:10px;">'+escapeHtml(kP)+'<button class="cpBtn" data-cpel="ok'+sc.id+'">Copy</button></div>';
-    h+='<div style="margin-bottom:4px;display:flex;gap:5px;"><span style="background:#0ea5e922;color:#38bdf8;border:1px solid #0ea5e933;display:inline-flex;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;">Seedance</span>'+(hasDlg?'<span class="bA" style="font-size:9px;">&#128172; Dialog</span>':'')+'</div>';
+    h+='<div style="margin-bottom:4px;display:flex;gap:5px;"><span style="background:#ffffff0d;color:#b4b6bc;border:1px solid #34363b;display:inline-flex;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:500;">Seedance</span>'+(hasDlg?'<span class="bA" style="font-size:11px;">&#128172; Dialog</span>':'')+'</div>';
     h+='<div class="pbox">'+escapeHtml(sP)+'<button class="cpBtn" data-cpel="os'+sc.id+'">Copy</button></div>';
     h+='</div>';
 
@@ -5327,7 +5511,7 @@ function genAll(){
     if(box.style.display==='block'){box.style.display='none';return;}
     box.textContent=bldFilterSafe();box.style.display='block';
     var cp=document.createElement('button');cp.className='btnG';cp.textContent='\uD83D\uDCCB Copy';
-    cp.style.cssText='position:absolute;top:6px;right:6px;font-size:10px;padding:3px 8px;';
+    cp.style.cssText='position:absolute;top:6px;right:6px;font-size:12px;padding:3px 8px;';
     cp.onclick=function(){doCopy(bldFilterSafe(),cp);};
     box.appendChild(cp);
   });
@@ -5408,7 +5592,7 @@ function exportProduction(){
   var L=[];
   L.push('# '+title+' — Production Package');
   L.push('');
-  L.push('Exported from CineAI Hub v13h · '+new Date().toISOString().slice(0,10)+' · '+S.scenes.length+' images · '+units.length+' videos · aspect '+ar);
+  L.push('Exported from CineAI Hub v13i · '+new Date().toISOString().slice(0,10)+' · '+S.scenes.length+' images · '+units.length+' videos · aspect '+ar);
   L.push('');
   L.push('## EXECUTION RULES — read before doing anything');
   L.push('');
@@ -5492,7 +5676,7 @@ function doExport(){
   var cvs=document.getElementById('customVisualStyle');
   var payload={
     _type:'cineaihub_brand',
-    _version:'v11',
+    _version:'v13i',
     proj:S.proj,
     dna:S.dna,
     chars:S.chars,
@@ -5547,7 +5731,7 @@ function doResetConfirm(){
   blockPlanOn=null;blockPackMode=null;blkExpanded={};outExpanded={};
   renderPT();renderChars();renderScenes();renderPanels();populateStyleDropdown();applyStoryboardForm();aidApplyForm();
   renderMVPanel();updateGenreDesc();initCoreSettingDescs();
-  document.getElementById('sbOutBox').innerHTML='<div style="text-align:center;padding:24px 12px;color:#52525b;font-size:12px;">Add panels and generate.</div>';
+  document.getElementById('sbOutBox').innerHTML='<div style="text-align:center;padding:24px 12px;color:#8f9198;font-size:12px;">Add panels and generate.</div>';
   var sref=document.getElementById('sbScriptRef');if(sref)sref.value='';
   document.getElementById('sbNarrativeArc').value='';
   document.getElementById('sbPanelPromptBox').textContent='Click "Generate" to build the panel breakdown prompt...';
